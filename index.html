@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <title>برنامج الأهداف — ندى أحمد الغريب</title>
-<meta name="description" content="برنامج الأهداف لأخصائية اضطرابات التعلم ندى أحمد الغريب: تسجيل أهداف جلسات كل طفل بالكتابة أو الصوت، درجة المساعدة، مقياس الاستجابة المئوي، معيار الإتقان والتعميم في 3 بيئات، بنك الأهداف، التقرير الشهري، وخطة الجلسة القادمة.">
+<meta name="description" content="برنامج الأهداف لأخصائية اضطرابات التعلم ندى أحمد الغريب: تسجيل أهداف جلسات كل طفل بالكتابة أو الصوت، درجة المساعدة، مقياس الاستجابة المئوي، معيار الإتقان والتعميم في 3 بيئات، بنك الأهداف، التقرير الشهري، ومزامنة تلقائية بين الفون واللاب.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#2f6fed">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -18,6 +18,11 @@
 .top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:10px}
 .brand-logo{width:40px;height:40px;border-radius:10px;object-fit:contain;flex-shrink:0}
+.top-acts{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.sync-pill{font-size:12.5px;padding:5px 10px;border-radius:20px;border:1px solid var(--bd);background:var(--cd);cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+.sync-pill.ok{border-color:#12a15066;color:var(--ok);background:#12a15014}
+.sync-pill.err{border-color:#d92d2066;color:var(--no);background:#d92d2014}
+.sync-pill.ing{border-color:var(--pr);color:var(--pr)}
 h1{font-size:20px;margin:0}h2{font-size:17px;margin:4px 0 10px}h3{font-size:15px;margin:6px 0}
 .sub{font-size:12px;color:var(--mu);margin:0}
 nav{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 14px}
@@ -32,6 +37,8 @@ label{font-size:13px;color:var(--mu);display:block;margin-bottom:2px}.mu{color:v
 .pill{display:inline-flex;align-items:center;gap:4px;border-radius:16px;padding:3px 9px;font-size:12px;border:1px solid var(--bd);background:var(--bg);margin:2px}
 .pill.done{background:#12a1501c;border-color:#12a15066;color:var(--ok);font-weight:700}
 .alert{background:#2f6fed14;border:1px solid var(--pr);border-radius:12px;padding:10px 12px;margin:10px 0}
+.steps-box{background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:10px 12px;margin:8px 0;font-size:14px}
+.steps-box ol{margin:4px 0 0;padding-right:18px}
 table{width:100%;border-collapse:collapse;font-size:13.5px}td,th{border:1px solid var(--bd);padding:6px;text-align:center}th{background:var(--bg)}
 .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>*{flex:1}
 .btns{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.btns button{flex:1;min-width:140px}
@@ -62,11 +69,14 @@ svg{width:100%;height:auto;max-width:100%}
       <p class="sub">أخصائية اضطرابات التعلم: ندى أحمد الغريب</p>
     </div>
   </div>
-  <button id="instBtn" class="p" style="display:none;padding:6px 12px;font-size:14px" onclick="installApp()">📲 تثبيت التطبيق</button>
+  <div class="top-acts">
+    <button id="syncPill" class="sync-pill" onclick="syncPillClick()" title="المزامنة السحابية بين الفون واللاب">☁️ تفعيل المزامنة</button>
+    <button id="instBtn" class="p" style="display:none;padding:6px 12px;font-size:14px" onclick="installApp()">📲 تثبيت التطبيق</button>
+  </div>
 </div>
 <nav id="nav"></nav><div id="app"></div>
 <script>
-const K='goals_db_v1',S='goals_snap_v1';
+const K='goals_db_v1',S='goals_snap_v1',SYNC_K='goals_sync_v1',GIST_FILE='goals-app-sync.json';
 const H={'م':'مستقل','ل':'مساعدة لفظية','ش':'مساعدة بالإشارة','ج':'مساعدة جسدية'};
 const DEG={'بدون':'بدون مساعدة (مستقل)','كلية':'مساعدة كلية','جزئية':'مساعدة جزئية','تلاشي':'تلاشي تدريجي (شبه مستقل)'};
 const ENV={'spec':'الأخصائي','home':'الأهل (المنزل)','other':'أخصائي آخر (تعميم)'};
@@ -79,26 +89,200 @@ const DEFAULT_LOGO_SVG=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120
   <path d="M40 64 L54 78 L82 48" fill="none" stroke="#12a150" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>`;
 
-let db={kids:[],ses:[],bank:[],set:{thr:80,pin:'',sig:DEFAULT_SIG,logo:''}},cur='',view='kids',del='',unlocked=false,rep='',draft=null,deferredPrompt=null;
-try{
-  let r=localStorage.getItem(K);
-  if(r){
-    let parsed=JSON.parse(r);
-    db=Object.assign(db,parsed);
-    db.bank=Array.isArray(parsed.bank)?parsed.bank:[];
-    db.set=Object.assign({thr:80,pin:'',sig:DEFAULT_SIG,logo:''},parsed.set||{});
-    if(!db.set.sig)db.set.sig=DEFAULT_SIG;
-  }
-}catch(e){}
+let db={kids:[],ses:[],bank:[],del:{kids:[],ses:[],bank:[]},updatedAt:0,set:{thr:80,pin:'',sig:DEFAULT_SIG,logo:''}};
+let cur='',view='kids',del='',unlocked=false,rep='',draft=null,deferredPrompt=null;
+let syncCfg={token:'',gistId:'',lastSync:0},syncState='off',syncTimer=null,syncBusy=false;
+
+function normalizeDb(raw){
+  const d=Object.assign({kids:[],ses:[],bank:[],del:{kids:[],ses:[],bank:[]},updatedAt:0,set:{}},raw||{});
+  if(!Array.isArray(d.kids))d.kids=[];
+  if(!Array.isArray(d.ses))d.ses=[];
+  if(!Array.isArray(d.bank))d.bank=[];
+  d.del=Object.assign({kids:[],ses:[],bank:[]},d.del||{});
+  d.set=Object.assign({thr:80,pin:'',sig:DEFAULT_SIG,logo:''},d.set||{});
+  if(!d.set.sig)d.set.sig=DEFAULT_SIG;
+  return d;
+}
+try{let r=localStorage.getItem(K);if(r)db=normalizeDb(JSON.parse(r))}catch(e){}
+try{let sr=localStorage.getItem(SYNC_K);if(sr)syncCfg=Object.assign(syncCfg,JSON.parse(sr))}catch(e){}
 
 const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6),today=()=>new Date().toISOString().slice(0,10),thisMonth=()=>today().slice(0,7);
 function logoHtml(cls){return db.set.logo?`<img src="${db.set.logo}" class="${cls}" alt="الشعار">`:DEFAULT_LOGO_SVG.replace('brand-logo',cls)}
 function renderTopLogo(){const el=$('topLogo');if(el)el.innerHTML=logoHtml('brand-logo')}
-function save(){try{localStorage.setItem(K,JSON.stringify(db));snap()}catch(e){msg('تعذر الحفظ في هذا المتصفح')}}
+function saveLocal(){try{localStorage.setItem(K,JSON.stringify(db));snap()}catch(e){msg('تعذر الحفظ في هذا المتصفح')}}
+function save(skipPush){db.updatedAt=Date.now();saveLocal();if(!skipPush&&syncCfg.token)scheduleSync()}
+function saveSyncCfg(){try{localStorage.setItem(SYNC_K,JSON.stringify(syncCfg))}catch(e){}}
 function snap(f){try{let s=JSON.parse(localStorage.getItem(S)||'[]'),l=s[s.length-1];if(f||!l||Date.now()-l.ts>3e5){s.push({ts:Date.now(),d:JSON.stringify(db)});localStorage.setItem(S,JSON.stringify(s.slice(-20)))}}catch(e){}}
-function msg(t){let m=document.createElement('div');m.className='c np';m.style.cssText='position:fixed;bottom:16px;left:12px;right:12px;max-width:600px;margin:auto;z-index:9;border-color:var(--pr);box-shadow:0 4px 16px rgba(0,0,0,.15)';m.textContent=t;document.body.appendChild(m);setTimeout(()=>m.remove(),2800)}
+function msg(t){let m=document.createElement('div');m.className='c np';m.style.cssText='position:fixed;bottom:16px;left:12px;right:12px;max-width:600px;margin:auto;z-index:9;border-color:var(--pr);box-shadow:0 4px 16px rgba(0,0,0,.15)';m.textContent=t;document.body.appendChild(m);setTimeout(()=>m.remove(),3000)}
 async function hash(t){try{let b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('goals:'+t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){return btoa(unescape(encodeURIComponent(t)))}}
+
+// ===== Automatic Cloud Sync (Private GitHub Gist — works on Phone & Laptop together) =====
+function updateSyncUI(state,label){
+  syncState=state;
+  const el=$('syncPill');if(!el)return;
+  el.className='sync-pill';
+  if(!syncCfg.token){el.textContent='☁️ تفعيل المزامنة';return}
+  if(state==='ing'){el.classList.add('ing');el.textContent=label||'🔄 جاري المزامنة...'}
+  else if(state==='ok'){el.classList.add('ok');el.textContent=label||'☁️ متزامن تلقائياً'}
+  else if(state==='err'){el.classList.add('err');el.textContent=label||'⚠️ تعذر المزامنة (محلي)'}
+  else{el.textContent='☁️ مزامنة الآن'}
+}
+function syncPillClick(){
+  if(!syncCfg.token){go('set');return}
+  syncNow(true);
+}
+function scheduleSync(){
+  clearTimeout(syncTimer);
+  syncTimer=setTimeout(()=>syncNow(false),1200);
+}
+function mergeCloudDb(local,remote){
+  const L=normalizeDb(local),R=normalizeDb(remote);
+  const delKids=new Set([...(L.del.kids||[]),...(R.del.kids||[])]);
+  const delSes=new Set([...(L.del.ses||[]),...(R.del.ses||[])]);
+  const delBank=new Set([...(L.del.bank||[]),...(R.del.bank||[])]);
+
+  const kids=[];const kidById=new Map();const kidByName=new Map();const idRemap={};
+  const addKidRec=k=>{
+    if(!k||!k.id||delKids.has(k.id))return;
+    if(kidById.has(k.id))return;
+    const nm=String(k.name||'').trim();
+    if(nm&&kidByName.has(nm)){idRemap[k.id]=kidByName.get(nm);return}
+    kids.push(k);kidById.set(k.id,k);if(nm)kidByName.set(nm,k.id);
+  };
+  L.kids.forEach(addKidRec);
+  R.kids.forEach(addKidRec);
+
+  const ses=[];const sesById=new Set();
+  const addSesRec=s=>{
+    if(!s||!s.id||delSes.has(s.id)||sesById.has(s.id))return;
+    const cid=idRemap[s.cid]||s.cid;
+    if(delKids.has(cid))return;
+    ses.push(Object.assign({},s,{cid}));
+    sesById.add(s.id);
+  };
+  L.ses.forEach(addSesRec);
+  R.ses.forEach(addSesRec);
+
+  const bank=[];const bankById=new Set();
+  const addBankRec=b=>{
+    if(!b||!b.id||delBank.has(b.id)||bankById.has(b.id))return;
+    if(bank.some(x=>x.name===b.name&&x.ex===b.ex&&x.goal===b.goal))return;
+    bank.push(b);bankById.add(b.id);
+  };
+  L.bank.forEach(addBankRec);
+  R.bank.forEach(addBankRec);
+
+  const newerSet=(R.updatedAt||0)>(L.updatedAt||0)?Object.assign({},L.set,R.set):Object.assign({},R.set,L.set);
+  if(!newerSet.sig)newerSet.sig=DEFAULT_SIG;
+  if(!newerSet.logo)newerSet.logo=L.set.logo||R.set.logo||'';
+
+  return normalizeDb({
+    kids,ses,bank,
+    del:{kids:[...delKids].slice(-200),ses:[...delSes].slice(-400),bank:[...delBank].slice(-200)},
+    updatedAt:Math.max(L.updatedAt||0,R.updatedAt||0,Date.now()),
+    set:newerSet
+  });
+}
+async function ghApi(path,method='GET',body=null,tokenOverride=''){
+  const tok=tokenOverride||syncCfg.token;
+  const opts={method,headers:{'Authorization':'Bearer '+tok,'Accept':'application/vnd.github+json'}};
+  if(body){opts.headers['Content-Type']='application/json';opts.body=JSON.stringify(body)}
+  const res=await fetch('https://api.github.com'+path,opts);
+  if(!res.ok){
+    const errTxt=await res.text().catch(()=>'');
+    const e=new Error('HTTP '+res.status+': '+errTxt.slice(0,120));
+    e.status=res.status;throw e;
+  }
+  return res.json();
+}
+async function findOrCreateGist(token){
+  const list=await ghApi('/gists?per_page=50','GET',null,token);
+  const found=list.find(g=>g.files&&g.files[GIST_FILE]);
+  if(found)return found.id;
+  const created=await ghApi('/gists','POST',{
+    description:'برنامج الأهداف — سجل المزامنة السحابية الخاص',
+    public:false,
+    files:{[GIST_FILE]:{content:JSON.stringify(db)}}
+  },token);
+  return created.id;
+}
+async function syncNow(showToast){
+  if(!syncCfg.token||syncBusy)return;
+  if(!navigator.onLine){updateSyncUI('err','📴 بدون إنترنت (محلي)');return}
+  syncBusy=true;
+  updateSyncUI('ing','🔄 جاري المزامنة...');
+  try{
+    if(!syncCfg.gistId){
+      syncCfg.gistId=await findOrCreateGist(syncCfg.token);
+      saveSyncCfg();
+    }
+    const g=await ghApi('/gists/'+syncCfg.gistId,'GET');
+    const fileObj=g.files&&g.files[GIST_FILE];
+    let remoteDb=null;
+    if(fileObj){
+      let raw=fileObj.content||'';
+      if(fileObj.truncated&&fileObj.raw_url){
+        const rr=await fetch(fileObj.raw_url);
+        raw=await rr.text();
+      }
+      try{remoteDb=JSON.parse(raw)}catch(e){}
+    }
+    if(remoteDb&&Array.isArray(remoteDb.kids)){
+      db=mergeCloudDb(db,remoteDb);
+      saveLocal();
+    }
+    await ghApi('/gists/'+syncCfg.gistId,'PATCH',{
+      files:{[GIST_FILE]:{content:JSON.stringify(db)}}
+    });
+    syncCfg.lastSync=Date.now();
+    saveSyncCfg();
+    updateSyncUI('ok','☁️ متزامن');
+    if(showToast)msg('تمت المزامنة السحابية بنجاح ✔ ('+db.kids.length+' طفل، '+db.ses.length+' جلسة)');
+    render();
+  }catch(e){
+    if(e&&e.status===401)updateSyncUI('err','🔑 المفتاح غير صالح');
+    else updateSyncUI('err','⚠️ تعذر المزامنة');
+    if(showToast)msg('تعذر المزامنة: تأكدي من الإنترنت وصلاحية مفتاح الربط');
+  }finally{
+    syncBusy=false;
+  }
+}
+async function connectCloud(){
+  const raw=($('syncIn')?$('syncIn').value:'').trim();
+  if(!raw)return msg('الصقي مفتاح GitHub أو كود ربط الجهاز أولاً');
+  let token=raw,gistId='';
+  if(raw.startsWith('GOALS_SYNC:')){
+    try{
+      const dec=JSON.parse(atob(raw.slice(11)));
+      token=dec.t||'';gistId=dec.g||'';
+    }catch(e){return msg('كود الربط غير صالح')}
+  }
+  if(!token)return msg('المفتاح غير صالح');
+  updateSyncUI('ing','🔄 جاري الربط...');
+  try{
+    if(!gistId)gistId=await findOrCreateGist(token);
+    syncCfg={token,gistId,lastSync:0};
+    saveSyncCfg();
+    await syncNow(true);
+  }catch(e){
+    updateSyncUI('err','⚠️ فشل الربط');
+    msg('تأكدي أن المفتاح صحيح ويحمل صلاحية (gist)');
+  }
+}
+function copyDeviceCode(){
+  if(!syncCfg.token||!syncCfg.gistId)return msg('فعّلي المزامنة أولاً');
+  const code='GOALS_SYNC:'+btoa(JSON.stringify({t:syncCfg.token,g:syncCfg.gistId}));
+  cp(code);
+  msg('تم نسخ كود الربط ✔ أرسليه لجهازك الآخر والصقيه في «المزامنة السحابية»');
+}
+function disconnectCloud(){
+  syncCfg={token:'',gistId:'',lastSync:0};
+  try{localStorage.removeItem(SYNC_K)}catch(e){}
+  updateSyncUI('off');
+  msg('تم فصل المزامنة السحابية (سجلاتك محفوظة محلياً)');
+  render();
+}
 
 const kid=id=>db.kids.find(k=>k.id==id);
 const pct=g=>g.t>0?Math.round(g.c/g.t*100):0;
@@ -168,15 +352,16 @@ function vfArea(idAttr,extraAttrs,val,placeholder=''){
 }
 
 // ===== Navigation & Views =====
-function nav(){const T=[['kids','👧 الأطفال'],['new','➕ جلسة'],['hist','📄 الجلسات والتقارير'],['prog','📈 التقدم والإتقان'],['bank','📚 بنك الأهداف'],['set','🔄 النقل والإعدادات']];
+function nav(){const T=[['kids','👧 الأطفال'],['new','➕ جلسة'],['hist','📄 الجلسات والتقارير'],['prog','📈 التقدم والإتقان'],['bank','📚 بنك الأهداف'],['set','☁️ المزامنة والإعدادات']];
  $('nav').innerHTML=T.map(t=>`<button class="${view==t[0]?'on':''}" onclick="go('${t[0]}')">${t[1]}</button>`).join('')}
 function go(v){stopVoice();view=v;rep='';draft=null;del='';render()}
 function kidSel(){return`<label>الطفل</label><select id="ks" onchange="cur=this.value;rep='';render()"><option value="">— اختاري —</option>${db.kids.map(k=>`<option value="${k.id}" ${k.id==cur?'selected':''}>${E(k.name)}</option>`).join('')}</select>`}
-function render(){renderTopLogo();nav();if(db.set.pin&&!unlocked)return lock();({kids:vKids,new:vNew,hist:vHist,prog:vProg,bank:vBank,set:vSet})[view]()}
+function render(){renderTopLogo();updateSyncUI(syncState);nav();if(db.set.pin&&!unlocked)return lock();({kids:vKids,new:vNew,hist:vHist,prog:vProg,bank:vBank,set:vSet})[view]()}
 function lock(){$('nav').innerHTML='';$('app').innerHTML=`<div class="c"><h2>🔒 أدخلي الرقم السري</h2><input id="pn" type="password" inputmode="numeric" autocomplete="off"><p><button class="p" onclick="unlock()">دخول</button></p></div>`}
 async function unlock(){if(await hash($('pn').value)==db.set.pin){unlocked=true;render()}else msg('الرقم غير صحيح')}
 
-function vKids(){$('app').innerHTML=`<div class="c"><h2>إضافة طفل</h2><div class="g">
+function vKids(){$('app').innerHTML=`${!syncCfg.token?`<div class="alert row" style="margin-top:0"><span>☁️ لحفظ سجل الأطفال والجلسات تلقائياً على <b>الفون واللاب معاً</b>، فعّلي المزامنة السحابية مرة واحدة.</span><button class="p sm" style="flex:0;white-space:nowrap" onclick="go('set')">تفعيل الآن</button></div>`:''}
+<div class="c"><h2>إضافة طفل</h2><div class="g">
 <div class="w"><label>الاسم الكامل</label>${vfInput('id="kn"','','')}</div>
 <div><label>تاريخ الميلاد</label><input id="kb" type="date"></div>
 <div><label>التشخيص (اختياري)</label>${vfInput('id="kd"','','')}</div>
@@ -188,7 +373,7 @@ ${db.kids.map(k=>{
   return`<div class="c"><div class="row"><b>${E(k.name)}</b><span class="mu">${kSes.length} جلسة${masteredCnt?` • 🏆 ${masteredCnt} مُتقَن`:''}</span><button onclick="cur='${k.id}';go('new')">جلسة جديدة</button><button class="d" onclick="delKid('${k.id}')">${del==k.id?'تأكيد الحذف؟':'حذف'}</button></div></div>`;
 }).join('')||'<p class="mu">لا يوجد أطفال بعد.</p>'}`}
 function addKid(){let n=$('kn').value.trim();if(!n)return msg('اكتبي الاسم');db.kids.push({id:uid(),name:n,birth:$('kb').value,dx:$('kd').value});save();render()}
-function delKid(id){if(del!=id){del=id;return render()}snap(1);db.kids=db.kids.filter(k=>k.id!=id);db.ses=db.ses.filter(s=>s.cid!=id);del='';save();render()}
+function delKid(id){if(del!=id){del=id;return render()}snap(1);db.del.kids.push(id);db.ses.filter(s=>s.cid==id).forEach(s=>db.del.ses.push(s.id));db.kids=db.kids.filter(k=>k.id!=id);db.ses=db.ses.filter(s=>s.cid!=id);del='';save();render()}
 
 // ===== New Session View =====
 const eg=()=>({name:'',goal:'',ex:'',level:'',ind:'م',deg:'بدون',env:'spec',c:0,t:10,date:window._sd||today()});
@@ -312,7 +497,7 @@ function vHist(){
       <div style="flex:0;align-self:flex-end"><button class="okb" style="white-space:nowrap" onclick="showMonthlyRep()">📊 عرض التقرير الشهري</button></div>
     </div>`:''}
   </div>${rep}${cur?ss.map(s=>`<div class="c"><div class="row"><b>📅 ${s.date}</b><span class="mu">${s.goals.length} أهداف — اجتياز ${s.goals.filter(pass).length}/${s.goals.length}</span><button onclick="showRep('${s.id}')">تقرير</button><button class="d" onclick="delS('${s.id}')">${del==s.id?'تأكيد؟':'حذف'}</button></div>${s.nextPlan?`<div class="mu" style="margin-top:4px">🎯 خطة القادمة: ${E(s.nextPlan)}</div>`:''}</div>`).join('')||'<p class="mu">لا توجد جلسات.</p>':''}`}
-function delS(id){if(del!=id){del=id;return render()}snap(1);db.ses=db.ses.filter(s=>s.id!=id);del='';save();rep='';render()}
+function delS(id){if(del!=id){del=id;return render()}snap(1);db.del.ses.push(id);db.ses=db.ses.filter(s=>s.id!=id);del='';save();rep='';render()}
 
 function txt(s){
   let k=kid(s.cid);
@@ -520,29 +705,38 @@ function addBank(){
   db.bank.push({id:uid(),name,ex,goal,level});
   save();msg('تمت الإضافة إلى بنك الأهداف ✔');render();
 }
-function delBank(id){snap(1);db.bank=db.bank.filter(b=>b.id!==id);save();render()}
+function delBank(id){snap(1);db.del.bank.push(id);db.bank=db.bank.filter(b=>b.id!==id);save();render()}
 
-// ===== Settings, Transfer, Signature & Logo =====
+// ===== Settings, Automatic Cloud Sync, Manual Backup, Signature & Logo =====
 function vSet(){let sn=[];try{sn=JSON.parse(localStorage.getItem(S)||'[]')}catch(e){}
- $('app').innerHTML=`<div class="c" style="border-color:var(--pr)"><h2>🔄 نقل السجلات بين الموبايل واللاب</h2>
-<p class="mu">لتوحيد السجلات بين الجهازين: صدّري ملف السجلات من الجهاز الأول وأرسليه لنفسك (واتساب / تليجرام / درايف)، ثم استورديه من الجهاز الثاني باستخدام <b>الدمج الذكي</b> حتى لا تُحذف أي جلسات جديدة.</p>
-<div class="btns">
-  <button class="p" onclick="dlBackup()">⬇️ تحميل ملف السجلات (.json)</button>
-  <button class="okb" onclick="shareBackup()">📤 مشاركة الملف (واتساب / غيره)</button>
-</div>
-<label style="margin-top:10px">استيراد ملف سجلات (.json) من الجهاز الآخر:</label>
-<input id="impFile" type="file" accept=".json,application/json" style="margin:6px 0">
-<div class="btns">
-  <button class="p" onclick="impFromFile(true)">🔀 دمج ذكي (يضيف الجديد بدون حذف)</button>
-  <button class="d" onclick="impFromFile(false)">♻️ استبدال كامل بالملف</button>
-</div>
-<details style="margin-top:10px"><summary class="mu" style="cursor:pointer">خيار إضافي: النسخ واللصق النصي</summary>
-<div style="margin-top:8px">
-  <button onclick="exp()">📋 نسخ نص كل البيانات</button>
-  <textarea id="ex" style="margin:8px 0" placeholder="للاستيراد بالنص: الصقي النسخة هنا ثم اضغطي استيراد"></textarea>
-  <div class="btns"><button onclick="imp(true)">🔀 دمج النص</button><button class="d" onclick="imp(false)">📥 استبدال بالنص</button></div>
-</div></details></div>
+ const lastTxt=syncCfg.lastSync?new Date(syncCfg.lastSync).toLocaleString('ar-EG'):'—';
+ const syncCard=syncCfg.token?`<div class="c" style="border-color:var(--ok)">
+   <h2>☁️ المزامنة السحابية مفعّلة تلقائياً ✅</h2>
+   <p class="mu">أي طفل أو جلسة أو هدف تسجّلينه هنا يُحفظ تلقائياً في سحابتكِ الخاصة (ملف سري على حسابكِ في GitHub) ويظهر فوراً على الفون واللاب معاً.<br>آخر مزامنة: <b>${lastTxt}</b></p>
+   <div class="btns">
+     <button class="okb" onclick="syncNow(true)">🔄 مزامنة الآن</button>
+     <button class="p" onclick="copyDeviceCode()">🔗 نسخ كود ربط الجهاز الثاني</button>
+     <button class="d" onclick="disconnectCloud()">فصل المزامنة</button>
+   </div>
+   <p class="mu">لربط الجهاز الثاني (الموبايل أو اللاب): اضغطي <b>«نسخ كود ربط الجهاز الثاني»</b>، أرسليه لنفسك (واتساب)، ثم الصقيه في خانة المزامنة على الجهاز الثاني مرة واحدة فقط.</p>
+ </div>`:`<div class="c" style="border-color:var(--pr)">
+   <h2>☁️ تفعيل المزامنة التلقائية بين الفون واللاب</h2>
+   <p class="mu">تُحفظ سجلات الأطفال والجلسات وبنك الأهداف تلقائياً في ملف سري خاص بكِ فقط، وتتحدث بين الفون واللاب فور كل حفظ.</p>
+   <div class="steps-box">
+     <b>الطريقة (مرة واحدة فقط — 30 ثانية):</b>
+     <ol>
+       <li>على الجهاز الأول: اضغطي الزر الأزرق بالأسفل لإنشاء مفتاح سري لصلاحية <b>gist</b> فقط (اضغطي <b>Generate token</b> في أسفل صفحة GitHub ثم انسخيه).</li>
+       <li>الصقي المفتاح هنا واضغطي <b>«ربط وتفعيل المزامنة»</b>.</li>
+       <li>لربط الجهاز الثاني (الفون أو اللاب): اضغطي <b>«نسخ كود ربط الجهاز الثاني»</b> والصقيه في نفس الخانة على الجهاز الآخر.</li>
+     </ol>
+   </div>
+   <p><a href="https://github.com/settings/tokens/new?scopes=gist&description=Goals+App+Sync" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none"><button type="button" class="p">🔑 1) إنشاء مفتاح المزامنة من GitHub</button></a></p>
+   <label>2) الصقي مفتاح GitHub (أو كود ربط الجهاز الثاني):</label>
+   <input id="syncIn" type="password" autocomplete="off" placeholder="ghp_... أو GOALS_SYNC:...">
+   <p><button class="okb" onclick="connectCloud()">☁️ ربط وتفعيل المزامنة الآن</button></p>
+ </div>`;
 
+ $('app').innerHTML=`${syncCard}
 <div class="c"><h2>✍️ التوقيع والشعار (للتقرير والطباعة)</h2>
   <label>اسم الأخصائية (الإمضاء)</label>
   <div class="row" style="margin-bottom:10px"><input id="sigIn" value="${E(db.set.sig||DEFAULT_SIG)}"><button class="p" style="flex:0" onclick="saveSig()">حفظ</button></div>
@@ -556,7 +750,26 @@ function vSet(){let sn=[];try{sn=JSON.parse(localStorage.getItem(S)||'[]')}catch
 
 <div class="c"><h2>حد الاجتياز ومعيار الإتقان</h2><p class="mu">النسبة المطلوبة لاجتياز الهدف وإتقانه باستقلالية في 3 بيئات (الافتراضي 80%).</p><div class="row"><input id="th" type="number" min="1" max="100" value="${db.set.thr}"><button onclick="db.set.thr=+$('th').value||80;save();msg('تم')">حفظ %</button></div></div>
 <div class="c"><h2>🔐 الرقم السري</h2><p class="mu">يقفل التطبيق عند فتحه. احفظيه جيداً: لا يمكن استرجاعه، لكن النسخة الاحتياطية تظل قابلة للاستيراد.</p><input id="pp" type="password" inputmode="numeric" placeholder="رقم سري جديد (اتركيه فارغاً للإلغاء)"><p><button onclick="setPin()">حفظ</button></p></div>
-<div class="c"><h2>🕘 النسخ التلقائية (آخر 20 نسخة)</h2>${sn.slice().reverse().map((s,i)=>`<div class="row" style="margin:4px 0"><span>${new Date(s.ts).toLocaleString('ar-EG')}</span><button onclick="rest(${sn.length-1-i})">استرجاع</button></div>`).join('')||'<p class="mu">لا توجد نسخ بعد.</p>'}</div>`}
+
+<div class="c"><h2>💾 نسخة احتياطية يدوية (ملف .json)</h2>
+<div class="btns">
+  <button onclick="dlBackup()">⬇️ تحميل ملف السجلات</button>
+  <button onclick="shareBackup()">📤 مشاركة الملف</button>
+</div>
+<label style="margin-top:8px">استيراد ملف سجلات (.json):</label>
+<input id="impFile" type="file" accept=".json,application/json" style="margin:6px 0">
+<div class="btns">
+  <button onclick="impFromFile(true)">🔀 دمج ذكي (بدون حذف)</button>
+  <button class="d" onclick="impFromFile(false)">♻️ استبدال كامل</button>
+</div>
+<details style="margin-top:8px"><summary class="mu" style="cursor:pointer">خيار إضافي: النسخ واللصق النصي</summary>
+<div style="margin-top:8px">
+  <button onclick="exp()">📋 نسخ نص كل البيانات</button>
+  <textarea id="ex" style="margin:8px 0" placeholder="للاستيراد بالنص: الصقي النسخة هنا ثم اضغطي استيراد"></textarea>
+  <div class="btns"><button onclick="imp(true)">🔀 دمج النص</button><button class="d" onclick="imp(false)">📥 استبدال بالنص</button></div>
+</div></details></div>
+
+<div class="c"><h2>🕘 النسخ التلقائية المحلية (آخر 20 نسخة)</h2>${sn.slice().reverse().map((s,i)=>`<div class="row" style="margin:4px 0"><span>${new Date(s.ts).toLocaleString('ar-EG')}</span><button onclick="rest(${sn.length-1-i})">استرجاع</button></div>`).join('')||'<p class="mu">لا توجد نسخ بعد.</p>'}</div>`}
 
 function saveSig(){db.set.sig=$('sigIn').value.trim()||DEFAULT_SIG;save();msg('تم حفظ التوقيع ✔');render()}
 function uploadLogo(inp){
@@ -579,18 +792,18 @@ async function setPin(){let v=$('pp').value;db.set.pin=v?await hash(v):'';save()
 function backupFileName(){return`goals-backup-${today()}.json`}
 function dlBackup(){const blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=backupFileName();document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);msg('تم تحميل ملف السجلات ✔')}
 async function shareBackup(){const name=backupFileName(),data=JSON.stringify(db,null,2);try{const f=new File([data],name,{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({title:'نسخة احتياطية — برنامج الأهداف',files:[f]});msg('تمت المشاركة ✔');return}}catch(e){if(e&&e.name==='AbortError')return}dlBackup()}
-function applyImportedData(d,merge){if(!d||!Array.isArray(d.kids)||!Array.isArray(d.ses))throw 0;snap(1);if(!merge){db=Object.assign({kids:[],ses:[],bank:[],set:{thr:80,pin:'',sig:DEFAULT_SIG,logo:''}},d);if(!Array.isArray(db.bank))db.bank=[];if(!db.set.sig)db.set.sig=DEFAULT_SIG;save();msg('تم الاستبدال الكامل ✔');render();return}
-const kidMap={};let addedKids=0,addedSes=0,addedBank=0;
-d.kids.forEach(k=>{let ex=db.kids.find(x=>x.id===k.id||x.name.trim()===String(k.name||'').trim());if(ex){kidMap[k.id]=ex.id}else{db.kids.push(k);kidMap[k.id]=k.id;addedKids++}});
-d.ses.forEach(s=>{const mappedCid=kidMap[s.cid]||s.cid;if(!db.ses.some(x=>x.id===s.id)){db.ses.push(Object.assign({},s,{cid:mappedCid}));addedSes++}});
-(d.bank||[]).forEach(b=>{if(!db.bank.some(x=>x.id===b.id||(x.name===b.name&&x.ex===b.ex&&x.goal===b.goal))){db.bank.push(b);addedBank++}});
-save();msg(`تم الدمج ✔ (+${addedKids} طفل، +${addedSes} جلسة، +${addedBank} هدف بالبنك)`);render()}
+function applyImportedData(d,merge){if(!d||!Array.isArray(d.kids)||!Array.isArray(d.ses))throw 0;snap(1);if(!merge){db=normalizeDb(d);save();msg('تم الاستبدال الكامل ✔');render();return}
+db=mergeCloudDb(db,d);save();msg('تم الدمج الذكي ✔');render()}
 function impFromFile(merge){const f=$('impFile').files[0];if(!f)return msg('اختاري ملف .json أولاً');const r=new FileReader();r.onload=()=>{try{applyImportedData(JSON.parse(r.result),merge)}catch(e){msg('الملف غير صالح')}};r.readAsText(f)}
 function exp(){$('ex').value=JSON.stringify(db);$('ex').select();cp($('ex').value)}
 function imp(merge){try{applyImportedData(JSON.parse($('ex').value),merge)}catch(e){msg('النص غير صالح')}}
-function rest(i){try{let s=JSON.parse(localStorage.getItem(S));snap(1);db=JSON.parse(s[i].d);if(!Array.isArray(db.bank))db.bank=[];if(!db.set.sig)db.set.sig=DEFAULT_SIG;save();msg('تم الاسترجاع ✔');render()}catch(e){msg('تعذر الاسترجاع')}}
+function rest(i){try{let s=JSON.parse(localStorage.getItem(S));snap(1);db=normalizeDb(JSON.parse(s[i].d));save();msg('تم الاسترجاع ✔');render()}catch(e){msg('تعذر الاسترجاع')}}
+
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;$('instBtn').style.display='inline-block'});
 async function installApp(){if(!deferredPrompt)return;deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;$('instBtn').style.display='none'}
+window.addEventListener('online',()=>{if(syncCfg.token)syncNow(false)});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&syncCfg.token)syncNow(false)});
 if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
 render();
+if(syncCfg.token)syncNow(false);
 </script></body></html>
