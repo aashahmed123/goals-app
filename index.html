@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <title>برنامج الأهداف — ندى أحمد الغريب</title>
-<meta name="description" content="برنامج الأهداف لأخصائية اضطرابات التعلم ندى أحمد الغريب: تسجيل أهداف جلسات كل طفل بالكتابة أو الصوت، درجة المساعدة، مقياس الاستجابة المئوي، معيار الإتقان والتعميم في 3 بيئات، بنك الأهداف، التقرير الشهري، ومزامنة تلقائية بين الفون واللاب.">
+<meta name="description" content="برنامج الأهداف لأخصائية اضطرابات التعلم ندى أحمد الغريب: بنك أهداف وتمارين جاهزة وأهداف مستقبلية، تسجيل صوتي، مقياس الاستجابة المئوي، معيار الإتقان والتعميم في 3 بيئات، التقرير الشهري المجمّع، وتذكير الجلسة القادمة مع مزامنة تلقائية بين الفون واللاب.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#2f6fed">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -14,7 +14,7 @@
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f6f7fb;--cd:#fff;--tx:#1c2430;--mu:#667085;--pr:#2f6fed;--ok:#12a150;--bd:#e3e7ee;--no:#d92d20;--gd:#b7791f}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12161d;--cd:#1b212b;--tx:#e8ecf2;--mu:#9aa5b5;--pr:#6c9bff;--ok:#3ccf82;--bd:#2c3442;--no:#ff7a70;--gd:#f6c453}}
 :root[data-theme="dark"]{--bg:#12161d;--cd:#1b212b;--tx:#e8ecf2;--mu:#9aa5b5;--pr:#6c9bff;--ok:#3ccf82;--bd:#2c3442;--no:#ff7a70;--gd:#f6c453}
-*{box-sizing:border-box}html,body{margin:0}body{background:var(--bg);color:var(--tx);font:16px/1.6 system-ui,"Segoe UI",Tahoma,Arial,sans-serif;max-width:860px;margin:auto;padding:12px 12px 84px}
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--bg);color:var(--tx);font:16px/1.6 system-ui,"Segoe UI",Tahoma,Arial,sans-serif;max-width:880px;margin:auto;padding:12px 12px 84px}
 .top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:10px}
 .brand-logo{width:40px;height:40px;border-radius:10px;object-fit:contain;flex-shrink:0}
@@ -33,7 +33,7 @@ button{cursor:pointer}button.p{background:var(--pr);color:#fff;border-color:var(
 .g{display:grid;grid-template-columns:1fr 1fr;gap:8px}.g>.w{grid-column:1/-1}
 label{font-size:13px;color:var(--mu);display:block;margin-bottom:2px}.mu{color:var(--mu);font-size:13px}
 .b{display:inline-block;border-radius:20px;padding:2px 10px;font-size:13px;font-weight:700}
-.ok{background:#12a15022;color:var(--ok)}.no{background:#d92d2022;color:var(--no)}.gold{background:#f59e0b26;color:var(--gd);border:1px solid #f59e0b55}
+.ok{background:#12a15022;color:var(--ok)}.no{background:#d92d2022;color:var(--no)}.gold{background:#f59e0b26;color:var(--gd);border:1px solid #f59e0b55}.info{background:#2f6fed1c;color:var(--pr)}
 .pill{display:inline-flex;align-items:center;gap:4px;border-radius:16px;padding:3px 9px;font-size:12px;border:1px solid var(--bd);background:var(--bg);margin:2px}
 .pill.done{background:#12a1501c;border-color:#12a15066;color:var(--ok);font-weight:700}
 .alert{background:#2f6fed14;border:1px solid var(--pr);border-radius:12px;padding:10px 12px;margin:10px 0}
@@ -57,6 +57,9 @@ table{width:100%;border-collapse:collapse;font-size:13.5px}td,th{border:1px soli
 .rep-logo{width:56px;height:56px;border-radius:12px;object-fit:contain}
 .rep-sig{margin-top:16px;padding-top:12px;border-top:1px dashed var(--bd);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
 .sig-name{font-size:17px;font-weight:700;color:var(--pr)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.chip{padding:5px 10px;border-radius:18px;font-size:13px;border:1px solid var(--bd);background:var(--bg);cursor:pointer}
+.chip.on{background:var(--pr);color:#fff;border-color:var(--pr)}
 svg{width:100%;height:auto;max-width:100%}
 @media (max-width:560px){.g{grid-template-columns:1fr}.scale{grid-template-columns:repeat(6,1fr)}.stats{grid-template-columns:repeat(2,1fr)}}
 @media print{nav,.np,.mic{display:none!important}body{background:#fff;color:#000;padding:0;max-width:none}.c{border:none;padding:0;margin:0}}
@@ -65,7 +68,7 @@ svg{width:100%;height:auto;max-width:100%}
   <div class="brand">
     <div id="topLogo"></div>
     <div>
-      <h1>برنامج الأهداف</h1>
+      <h1>برنامج الأهداف <span class="pill" style="font-size:11px;vertical-align:middle">v5</span></h1>
       <p class="sub">أخصائية اضطرابات التعلم: ندى أحمد الغريب</p>
     </div>
   </div>
@@ -79,7 +82,7 @@ svg{width:100%;height:auto;max-width:100%}
 const K='goals_db_v1',S='goals_snap_v1',SYNC_K='goals_sync_v1',GIST_FILE='goals-app-sync.json';
 const H={'م':'مستقل','ل':'مساعدة لفظية','ش':'مساعدة بالإشارة','ج':'مساعدة جسدية'};
 const DEG={'بدون':'بدون مساعدة (مستقل)','كلية':'مساعدة كلية','جزئية':'مساعدة جزئية','تلاشي':'تلاشي تدريجي (شبه مستقل)'};
-const ENV={'spec':'الأخصائي','home':'الأهل (المنزل)','other':'أخصائي آخر (تعميم)'};
+const ENV={'spec':'الأخصائي الأساسي','home':'الأهل (المنزل)','other':'أخصائي آخر (تعميم)'};
 const ENV_KEYS=['spec','home','other'];
 const DEFAULT_SIG='ندى أحمد الغريب';
 const DEFAULT_LOGO_SVG=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" class="brand-logo" aria-label="شعار برنامج الأهداف">
@@ -89,21 +92,49 @@ const DEFAULT_LOGO_SVG=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120
   <path d="M40 64 L54 78 L82 48" fill="none" stroke="#12a150" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>`;
 
-let db={kids:[],ses:[],bank:[],del:{kids:[],ses:[],bank:[]},updatedAt:0,set:{thr:80,pin:'',sig:DEFAULT_SIG,logo:''}};
-let cur='',view='kids',del='',unlocked=false,rep='',draft=null,deferredPrompt=null;
+// مكتبة أهداف وتمارين جاهزة لاضطرابات التعلم (تُحمّل تلقائياً أول مرة ويمكن تعديلها أو الإضافة عليها)
+const STARTER_BANK=[
+  {id:'sb1',cat:'الانتباه',name:'الانتباه البصري الانتقائي',ex:'شطب الرمز المستهدف',goal:'يستخرج الطفل شكلاً أو حرفاً محدداً من وسط مجموعة رموز متشابهة خلال وقت محدد بدون تشتت.',level:'متوسط',future:false},
+  {id:'sb2',cat:'الانتباه',name:'الانتباه السمعي',ex:'التصفيق عند الكلمة المستهدفة',goal:'يستمع الطفل لقائمة كلمات ويصفق فور سماع كلمة مفتاحية محددة مسبقاً.',level:'سهل',future:false},
+  {id:'sb3',cat:'الانتباه',name:'الانتباه المتواصل',ex:'تتبع المتاهة البصرية',goal:'يتتبع الطفل مسار المتاهة بالقلم من البداية للنهاية دون رفع القلم أو الانشغال بمشتتات.',level:'متوسط',future:false},
+  {id:'sb4',cat:'الذاكرة',name:'الذاكرة العاملة السمعية',ex:'تكرار الأرقام بالعكس',goal:'يستمع الطفل لسلسلة من 3 أرقام ثم يعيد نطقها بترتيب عكسي.',level:'متوسط',future:false},
+  {id:'sb5',cat:'الذاكرة',name:'الذاكرة البصرية المكانية',ex:'لعبة البطاقات المقلوبة',goal:'يتذكر الطفل أماكن 4 بطاقات متطابقة بعد مشاهدتها لمدة 10 ثوانٍ ثم قلبها.',level:'سهل',future:false},
+  {id:'sb6',cat:'الذاكرة',name:'الذاكرة السمعية المتسلسلة',ex:'تنفيذ تعليمات من 3 خطوات',goal:'ينفذ الطفل 3 أوامر متتالية بنفس الترتيب بعد سماعها مرة واحدة فقط.',level:'متوسط',future:false},
+  {id:'sb7',cat:'الإدراك',name:'التمييز البصري',ex:'إيجاد الاختلافات بين صورتين',goal:'يحدد الطفل 5 اختلافات دقيقة بين صورتين متشابهتين باستخدام المسح البصري المنظم.',level:'سهل',future:false},
+  {id:'sb8',cat:'الإدراك',name:'الإغلاق البصري',ex:'تكميل الشكل الناقص',goal:'يتعرف الطفل على الصورة أو الحرف غير المكتمل ويكمل الجزء الناقص منه.',level:'سهل',future:false},
+  {id:'sb9',cat:'الإدراك',name:'العلاقات المكانية',ex:'نسخ نموذج بالمكعبات',goal:'يبني الطفل نفس الشكل الهندسي بالمكعبات مطابقاً لبطاقة النموذج أمامه.',level:'متوسط',future:false},
+  {id:'sb10',cat:'القراءة والكتابة',name:'الوعي الصوتي',ex:'تقطيع الكلمات لمقاطع صوتية',goal:'يحلل الطفل كلمات ثلاثية ورباعية إلى مقاطع صوتية شفوياً وكتابياً بدقة.',level:'متوسط',future:false},
+  {id:'sb11',cat:'القراءة والكتابة',name:'التمييز بين الحروف المتشابهة',ex:'فرز بطاقات (ب / ت / ث)',goal:'يميز الطفل بين الحروف المتشابهة رسماً ويضع كل حرف في مكانه الصحيح داخل الكلمة.',level:'سهل',future:false},
+  {id:'sb12',cat:'القراءة والكتابة',name:'الفهم القرائي',ex:'الإجابة عن أسئلة فقرة قصيرة',goal:'يقرأ الطفل فقرة من 3 جمل ويجيب عن أسئلة (من / أين / ماذا) شفهياً.',level:'متقدم',future:false},
+  {id:'sb13',cat:'الحساب',name:'العد والتسلسل العددي',ex:'إكمال خط الأعداد',goal:'يرتب الطفل الأرقام تصاعدياً وتنازلياً ويكمل الأرقام الناقصة حتى 20.',level:'سهل',future:false},
+  {id:'sb14',cat:'المرونة والتسلسل',name:'المرونة المعرفية',ex:'تبديل قاعدة التصنيف',goal:'يصنف الطفل البطاقات حسب اللون ثم يبدل القاعدة فوراً للتصنيف حسب الشكل عند الإشارة.',level:'متقدم',future:false}
+];
+
+let db={kids:[],ses:[],bank:[],del:{kids:[],ses:[],bank:[]},updatedAt:0,seededBank:false,set:{thr:80,pin:'',sig:DEFAULT_SIG,logo:''}};
+let cur='',view='kids',del='',unlocked=false,rep='',draft=null,deferredPrompt=null,bankTab='ready',bankCat='الكل';
 let syncCfg={token:'',gistId:'',lastSync:0},syncState='off',syncTimer=null,syncBusy=false;
 
 function normalizeDb(raw){
-  const d=Object.assign({kids:[],ses:[],bank:[],del:{kids:[],ses:[],bank:[]},updatedAt:0,set:{}},raw||{});
+  const d=Object.assign({kids:[],ses:[],bank:[],del:{kids:[],ses:[],bank:[]},updatedAt:0,seededBank:false,set:{}},raw||{});
   if(!Array.isArray(d.kids))d.kids=[];
   if(!Array.isArray(d.ses))d.ses=[];
   if(!Array.isArray(d.bank))d.bank=[];
   d.del=Object.assign({kids:[],ses:[],bank:[]},d.del||{});
   d.set=Object.assign({thr:80,pin:'',sig:DEFAULT_SIG,logo:''},d.set||{});
   if(!d.set.sig)d.set.sig=DEFAULT_SIG;
+  // Seed starter library once if not seeded yet
+  if(!d.seededBank){
+    const delSet=new Set(d.del.bank||[]);
+    STARTER_BANK.forEach(item=>{
+      if(!delSet.has(item.id)&&!d.bank.some(b=>b.id===item.id||(b.name===item.name&&b.ex===item.ex))){
+        d.bank.push(Object.assign({},item));
+      }
+    });
+    d.seededBank=true;
+  }
   return d;
 }
-try{let r=localStorage.getItem(K);if(r)db=normalizeDb(JSON.parse(r))}catch(e){}
+try{let r=localStorage.getItem(K);db=normalizeDb(r?JSON.parse(r):null)}catch(e){db=normalizeDb(null)}
 try{let sr=localStorage.getItem(SYNC_K);if(sr)syncCfg=Object.assign(syncCfg,JSON.parse(sr))}catch(e){}
 
 const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -114,10 +145,10 @@ function saveLocal(){try{localStorage.setItem(K,JSON.stringify(db));snap()}catch
 function save(skipPush){db.updatedAt=Date.now();saveLocal();if(!skipPush&&syncCfg.token)scheduleSync()}
 function saveSyncCfg(){try{localStorage.setItem(SYNC_K,JSON.stringify(syncCfg))}catch(e){}}
 function snap(f){try{let s=JSON.parse(localStorage.getItem(S)||'[]'),l=s[s.length-1];if(f||!l||Date.now()-l.ts>3e5){s.push({ts:Date.now(),d:JSON.stringify(db)});localStorage.setItem(S,JSON.stringify(s.slice(-20)))}}catch(e){}}
-function msg(t){let m=document.createElement('div');m.className='c np';m.style.cssText='position:fixed;bottom:16px;left:12px;right:12px;max-width:600px;margin:auto;z-index:9;border-color:var(--pr);box-shadow:0 4px 16px rgba(0,0,0,.15)';m.textContent=t;document.body.appendChild(m);setTimeout(()=>m.remove(),3000)}
+function msg(t){let m=document.createElement('div');m.className='c np';m.style.cssText='position:fixed;bottom:16px;left:12px;right:12px;max-width:600px;margin:auto;z-index:9;border-color:var(--pr);box-shadow:0 4px 16px rgba(0,0,0,.15)';m.textContent=t;document.body.appendChild(m);setTimeout(()=>m.remove(),3200)}
 async function hash(t){try{let b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('goals:'+t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){return btoa(unescape(encodeURIComponent(t)))}}
 
-// ===== Automatic Cloud Sync (Private GitHub Gist — works on Phone & Laptop together) =====
+// ===== Automatic Cloud Sync (Private GitHub Gist) =====
 function updateSyncUI(state,label){
   syncState=state;
   const el=$('syncPill');if(!el)return;
@@ -128,57 +159,44 @@ function updateSyncUI(state,label){
   else if(state==='err'){el.classList.add('err');el.textContent=label||'⚠️ تعذر المزامنة (محلي)'}
   else{el.textContent='☁️ مزامنة الآن'}
 }
-function syncPillClick(){
-  if(!syncCfg.token){go('set');return}
-  syncNow(true);
-}
-function scheduleSync(){
-  clearTimeout(syncTimer);
-  syncTimer=setTimeout(()=>syncNow(false),1200);
-}
+function syncPillClick(){if(!syncCfg.token){go('set');return}syncNow(true)}
+function scheduleSync(){clearTimeout(syncTimer);syncTimer=setTimeout(()=>syncNow(false),1200)}
 function mergeCloudDb(local,remote){
   const L=normalizeDb(local),R=normalizeDb(remote);
   const delKids=new Set([...(L.del.kids||[]),...(R.del.kids||[])]);
   const delSes=new Set([...(L.del.ses||[]),...(R.del.ses||[])]);
   const delBank=new Set([...(L.del.bank||[]),...(R.del.bank||[])]);
-
   const kids=[];const kidById=new Map();const kidByName=new Map();const idRemap={};
   const addKidRec=k=>{
-    if(!k||!k.id||delKids.has(k.id))return;
-    if(kidById.has(k.id))return;
+    if(!k||!k.id||delKids.has(k.id)||kidById.has(k.id))return;
     const nm=String(k.name||'').trim();
     if(nm&&kidByName.has(nm)){idRemap[k.id]=kidByName.get(nm);return}
     kids.push(k);kidById.set(k.id,k);if(nm)kidByName.set(nm,k.id);
   };
-  L.kids.forEach(addKidRec);
-  R.kids.forEach(addKidRec);
+  L.kids.forEach(addKidRec);R.kids.forEach(addKidRec);
 
   const ses=[];const sesById=new Set();
   const addSesRec=s=>{
     if(!s||!s.id||delSes.has(s.id)||sesById.has(s.id))return;
     const cid=idRemap[s.cid]||s.cid;
     if(delKids.has(cid))return;
-    ses.push(Object.assign({},s,{cid}));
-    sesById.add(s.id);
+    ses.push(Object.assign({},s,{cid}));sesById.add(s.id);
   };
-  L.ses.forEach(addSesRec);
-  R.ses.forEach(addSesRec);
+  L.ses.forEach(addSesRec);R.ses.forEach(addSesRec);
 
   const bank=[];const bankById=new Set();
   const addBankRec=b=>{
     if(!b||!b.id||delBank.has(b.id)||bankById.has(b.id))return;
-    if(bank.some(x=>x.name===b.name&&x.ex===b.ex&&x.goal===b.goal))return;
-    bank.push(b);bankById.add(b.id);
+    if(bank.some(x=>x.name===b.name&&x.ex===b.ex&&x.goal===b.goal&&!!x.future===!!b.future&&x.cid===b.cid))return;
+    bank.push(Object.assign({},b,{cid:b.cid?(idRemap[b.cid]||b.cid):''}));bankById.add(b.id);
   };
-  L.bank.forEach(addBankRec);
-  R.bank.forEach(addBankRec);
+  L.bank.forEach(addBankRec);R.bank.forEach(addBankRec);
 
   const newerSet=(R.updatedAt||0)>(L.updatedAt||0)?Object.assign({},L.set,R.set):Object.assign({},R.set,L.set);
   if(!newerSet.sig)newerSet.sig=DEFAULT_SIG;
   if(!newerSet.logo)newerSet.logo=L.set.logo||R.set.logo||'';
-
   return normalizeDb({
-    kids,ses,bank,
+    kids,ses,bank,seededBank:true,
     del:{kids:[...delKids].slice(-200),ses:[...delSes].slice(-400),bank:[...delBank].slice(-200)},
     updatedAt:Math.max(L.updatedAt||0,R.updatedAt||0,Date.now()),
     set:newerSet
@@ -189,132 +207,102 @@ async function ghApi(path,method='GET',body=null,tokenOverride=''){
   const opts={method,headers:{'Authorization':'Bearer '+tok,'Accept':'application/vnd.github+json'}};
   if(body){opts.headers['Content-Type']='application/json';opts.body=JSON.stringify(body)}
   const res=await fetch('https://api.github.com'+path,opts);
-  if(!res.ok){
-    const errTxt=await res.text().catch(()=>'');
-    const e=new Error('HTTP '+res.status+': '+errTxt.slice(0,120));
-    e.status=res.status;throw e;
-  }
+  if(!res.ok){const e=new Error('HTTP '+res.status);e.status=res.status;throw e}
   return res.json();
 }
 async function findOrCreateGist(token){
   const list=await ghApi('/gists?per_page=50','GET',null,token);
   const found=list.find(g=>g.files&&g.files[GIST_FILE]);
   if(found)return found.id;
-  const created=await ghApi('/gists','POST',{
-    description:'برنامج الأهداف — سجل المزامنة السحابية الخاص',
-    public:false,
-    files:{[GIST_FILE]:{content:JSON.stringify(db)}}
-  },token);
+  const created=await ghApi('/gists','POST',{description:'برنامج الأهداف — سجل المزامنة السحابية الخاص',public:false,files:{[GIST_FILE]:{content:JSON.stringify(db)}}},token);
   return created.id;
 }
 async function syncNow(showToast){
   if(!syncCfg.token||syncBusy)return;
   if(!navigator.onLine){updateSyncUI('err','📴 بدون إنترنت (محلي)');return}
-  syncBusy=true;
-  updateSyncUI('ing','🔄 جاري المزامنة...');
+  syncBusy=true;updateSyncUI('ing','🔄 جاري المزامنة...');
   try{
-    if(!syncCfg.gistId){
-      syncCfg.gistId=await findOrCreateGist(syncCfg.token);
-      saveSyncCfg();
-    }
+    if(!syncCfg.gistId){syncCfg.gistId=await findOrCreateGist(syncCfg.token);saveSyncCfg()}
     const g=await ghApi('/gists/'+syncCfg.gistId,'GET');
     const fileObj=g.files&&g.files[GIST_FILE];
     let remoteDb=null;
     if(fileObj){
       let raw=fileObj.content||'';
-      if(fileObj.truncated&&fileObj.raw_url){
-        const rr=await fetch(fileObj.raw_url);
-        raw=await rr.text();
-      }
+      if(fileObj.truncated&&fileObj.raw_url){const rr=await fetch(fileObj.raw_url);raw=await rr.text()}
       try{remoteDb=JSON.parse(raw)}catch(e){}
     }
-    if(remoteDb&&Array.isArray(remoteDb.kids)){
-      db=mergeCloudDb(db,remoteDb);
-      saveLocal();
-    }
-    await ghApi('/gists/'+syncCfg.gistId,'PATCH',{
-      files:{[GIST_FILE]:{content:JSON.stringify(db)}}
-    });
-    syncCfg.lastSync=Date.now();
-    saveSyncCfg();
-    updateSyncUI('ok','☁️ متزامن');
+    if(remoteDb&&Array.isArray(remoteDb.kids)){db=mergeCloudDb(db,remoteDb);saveLocal()}
+    await ghApi('/gists/'+syncCfg.gistId,'PATCH',{files:{[GIST_FILE]:{content:JSON.stringify(db)}}});
+    syncCfg.lastSync=Date.now();saveSyncCfg();updateSyncUI('ok','☁️ متزامن');
     if(showToast)msg('تمت المزامنة السحابية بنجاح ✔ ('+db.kids.length+' طفل، '+db.ses.length+' جلسة)');
     render();
   }catch(e){
     if(e&&e.status===401)updateSyncUI('err','🔑 المفتاح غير صالح');
     else updateSyncUI('err','⚠️ تعذر المزامنة');
     if(showToast)msg('تعذر المزامنة: تأكدي من الإنترنت وصلاحية مفتاح الربط');
-  }finally{
-    syncBusy=false;
-  }
+  }finally{syncBusy=false}
 }
 async function connectCloud(){
   const raw=($('syncIn')?$('syncIn').value:'').trim();
   if(!raw)return msg('الصقي مفتاح GitHub أو كود ربط الجهاز أولاً');
   let token=raw,gistId='';
-  if(raw.startsWith('GOALS_SYNC:')){
-    try{
-      const dec=JSON.parse(atob(raw.slice(11)));
-      token=dec.t||'';gistId=dec.g||'';
-    }catch(e){return msg('كود الربط غير صالح')}
-  }
+  if(raw.startsWith('GOALS_SYNC:')){try{const dec=JSON.parse(atob(raw.slice(11)));token=dec.t||'';gistId=dec.g||''}catch(e){return msg('كود الربط غير صالح')}}
   if(!token)return msg('المفتاح غير صالح');
   updateSyncUI('ing','🔄 جاري الربط...');
   try{
     if(!gistId)gistId=await findOrCreateGist(token);
-    syncCfg={token,gistId,lastSync:0};
-    saveSyncCfg();
-    await syncNow(true);
-  }catch(e){
-    updateSyncUI('err','⚠️ فشل الربط');
-    msg('تأكدي أن المفتاح صحيح ويحمل صلاحية (gist)');
-  }
+    syncCfg={token,gistId,lastSync:0};saveSyncCfg();await syncNow(true);
+  }catch(e){updateSyncUI('err','⚠️ فشل الربط');msg('تأكدي أن المفتاح صحيح ويحمل صلاحية (gist)')}
 }
 function copyDeviceCode(){
   if(!syncCfg.token||!syncCfg.gistId)return msg('فعّلي المزامنة أولاً');
-  const code='GOALS_SYNC:'+btoa(JSON.stringify({t:syncCfg.token,g:syncCfg.gistId}));
-  cp(code);
+  cp('GOALS_SYNC:'+btoa(JSON.stringify({t:syncCfg.token,g:syncCfg.gistId})));
   msg('تم نسخ كود الربط ✔ أرسليه لجهازك الآخر والصقيه في «المزامنة السحابية»');
 }
-function disconnectCloud(){
-  syncCfg={token:'',gistId:'',lastSync:0};
-  try{localStorage.removeItem(SYNC_K)}catch(e){}
-  updateSyncUI('off');
-  msg('تم فصل المزامنة السحابية (سجلاتك محفوظة محلياً)');
-  render();
-}
+function disconnectCloud(){syncCfg={token:'',gistId:'',lastSync:0};try{localStorage.removeItem(SYNC_K)}catch(e){}updateSyncUI('off');msg('تم فصل المزامنة السحابية (سجلاتك محفوظة محلياً)');render()}
 
+// ===== Clinical Calculations & Dual Mastery Criterion =====
 const kid=id=>db.kids.find(k=>k.id==id);
 const pct=g=>g.t>0?Math.round(g.c/g.t*100):0;
 const pass=g=>pct(g)>=db.set.thr&&g.t>0;
 const isIndep=g=>g.ind==='م'||g.deg==='بدون';
+const isIndepOrFading=g=>isIndep(g)||g.deg==='تلاشي';
 const envOf=g=>ENV[g.env]?g.env:'spec';
 const envLabel=g=>ENV[envOf(g)];
 const degLabel=g=>DEG[g.deg]||(g.ind==='م'?DEG['بدون']:'—');
 
-// Mastery criterion: >= threshold (80%) + Independent across ALL 3 environments (spec, home, other)
+// Mastery criterion:
+// 1) 3-Environment Generalization: >=80% Independent across ALL 3 environments (الأخصائي الأساسي + الأهل + أخصائي آخر للتعميم) -> 🏆 مُتقَن ومُعمَّم
+// 2) 3 Consecutive Sessions at >=80% with Independent/Fading prompt -> ⭐ مُتقَن في الجلسات (جاهز للتعميم)
 function masteryInfo(cid,goalName){
   const envs={spec:false,home:false,other:false};
   const dates={spec:'',home:'',other:''};
   const norm=String(goalName||'').trim();
-  if(!cid||!norm)return{envs,dates,count:0,mastered:false};
+  if(!cid||!norm)return{envs,dates,count:0,streak:0,streakMastered:false,mastered:false};
   const ss=db.ses.filter(s=>s.cid==cid).sort((a,b)=>a.date.localeCompare(b.date));
+  const trials=[];
   ss.forEach(s=>s.goals.forEach(g=>{
-    if(String(g.name||'').trim()===norm&&pass(g)&&isIndep(g)){
-      const e=envOf(g);
-      envs[e]=true;
-      dates[e]=g.date||s.date;
+    if(String(g.name||'').trim()===norm){
+      const d=g.date||s.date;
+      trials.push({d,ok:pass(g),indep:isIndep(g),indepOrFade:isIndepOrFading(g)});
+      if(pass(g)&&isIndep(g)){
+        const e=envOf(g);
+        envs[e]=true;dates[e]=d;
+      }
     }
   }));
+  trials.sort((a,b)=>a.d.localeCompare(b.d));
+  let streak=0;
+  for(let i=trials.length-1;i>=0;i--){if(trials[i].ok&&trials[i].indepOrFade)streak++;else break}
   const count=ENV_KEYS.filter(k=>envs[k]).length;
-  return{envs,dates,count,mastered:count===3};
+  return{envs,dates,count,streak,streakMastered:streak>=3,mastered:count===3};
 }
 function masteryBadgesHtml(m){
   return`<div style="margin-top:4px">${ENV_KEYS.map(k=>`<span class="pill ${m.envs[k]?'done':''}">${m.envs[k]?'✅':'⏳'} ${ENV[k]}${m.dates[k]?' ('+m.dates[k].slice(5)+')':''}</span>`).join('')}
-  ${m.mastered?'<span class="b gold">🏆 مُتقَن ومُعمَّم</span>':''}</div>`;
+  ${m.mastered?'<span class="b gold">🏆 مُتقَن ومُعمَّم (3/3 بيئات)</span>':(m.streakMastered?'<span class="b ok">⭐ 3 جلسات متتالية ≥ '+db.set.thr+'% — جاهز للتعميم</span>':'')}</div>`;
 }
 
-// ===== Voice Dictation (Arabic Speech-to-Text) for every field =====
+// ===== Voice Dictation =====
 let activeRec=null,activeMicBtn=null;
 function stopVoice(){if(activeRec){try{activeRec.stop()}catch(e){}}activeRec=null;if(activeMicBtn){activeMicBtn.classList.remove('rec');activeMicBtn.textContent='🎤';activeMicBtn=null}}
 function voiceFor(btn,targetEl){
@@ -322,37 +310,26 @@ function voiceFor(btn,targetEl){
   if(!SR)return msg('التسجيل الصوتي غير مدعوم في هذا المتصفح — جرّبي Chrome أو Safari');
   if(activeMicBtn===btn){stopVoice();return}
   stopVoice();
-  const r=new SR();
-  r.lang='ar-EG';r.interimResults=false;r.continuous=false;
-  activeRec=r;activeMicBtn=btn;
-  btn.classList.add('rec');btn.textContent='⏹️';
+  const r=new SR();r.lang='ar-EG';r.interimResults=false;r.continuous=false;
+  activeRec=r;activeMicBtn=btn;btn.classList.add('rec');btn.textContent='⏹️';
   msg('🎙️ تحدثي الآن... (يمكنكِ تعديل النص بعد التسجيل)');
   r.onresult=e=>{
     const txt=Array.from(e.results).map(res=>res[0].transcript).join(' ').trim();
     if(txt&&targetEl){
       targetEl.value=(targetEl.value?targetEl.value.trim()+' ':'')+txt;
       targetEl.dispatchEvent(new Event('input',{bubbles:true}));
-      targetEl.focus();
-      msg('تم تحويل الصوت لنص ✔ يمكنكِ التصحيح مباشرة');
+      targetEl.focus();msg('تم تحويل الصوت لنص ✔ يمكنكِ التصحيح مباشرة');
     }
   };
-  r.onerror=e=>{
-    if(e.error==='not-allowed')msg('يرجى السماح بصلاحية الميكروفون من المتصفح');
-    else if(e.error!=='aborted')msg('تعذر التقاط الصوت — حاولي مرة أخرى');
-    stopVoice();
-  };
+  r.onerror=e=>{if(e.error==='not-allowed')msg('يرجى السماح بصلاحية الميكروفون');else if(e.error!=='aborted')msg('تعذر التقاط الصوت — حاولي مرة أخرى');stopVoice()};
   r.onend=()=>stopVoice();
   try{r.start()}catch(e){stopVoice();msg('تعذر تشغيل الميكروفون')}
 }
-function vfInput(idAttr,extraAttrs,val,placeholder=''){
-  return`<div class="vf"><input ${idAttr} ${extraAttrs} value="${E(val)}" placeholder="${E(placeholder)}"><button type="button" class="mic np" title="تسجيل صوتي" onclick="voiceFor(this,this.previousElementSibling)">🎤</button></div>`;
-}
-function vfArea(idAttr,extraAttrs,val,placeholder=''){
-  return`<div class="vf"><textarea ${idAttr} ${extraAttrs} placeholder="${E(placeholder)}">${E(val)}</textarea><button type="button" class="mic np" title="تسجيل صوتي" onclick="voiceFor(this,this.previousElementSibling)">🎤</button></div>`;
-}
+function vfInput(idAttr,extraAttrs,val,placeholder=''){return`<div class="vf"><input ${idAttr} ${extraAttrs} value="${E(val)}" placeholder="${E(placeholder)}"><button type="button" class="mic np" title="تسجيل صوتي" onclick="voiceFor(this,this.previousElementSibling)">🎤</button></div>`}
+function vfArea(idAttr,extraAttrs,val,placeholder=''){return`<div class="vf"><textarea ${idAttr} ${extraAttrs} placeholder="${E(placeholder)}">${E(val)}</textarea><button type="button" class="mic np" title="تسجيل صوتي" onclick="voiceFor(this,this.previousElementSibling)">🎤</button></div>`}
 
 // ===== Navigation & Views =====
-function nav(){const T=[['kids','👧 الأطفال'],['new','➕ جلسة'],['hist','📄 الجلسات والتقارير'],['prog','📈 التقدم والإتقان'],['bank','📚 بنك الأهداف'],['set','☁️ المزامنة والإعدادات']];
+function nav(){const T=[['kids','👧 الأطفال'],['new','➕ جلسة'],['hist','📄 التقارير والشهري'],['prog','📈 التقدم والإتقان'],['bank','📚 بنك الأهداف'],['set','☁️ المزامنة والإعدادات']];
  $('nav').innerHTML=T.map(t=>`<button class="${view==t[0]?'on':''}" onclick="go('${t[0]}')">${t[1]}</button>`).join('')}
 function go(v){stopVoice();view=v;rep='';draft=null;del='';render()}
 function kidSel(){return`<label>الطفل</label><select id="ks" onchange="cur=this.value;rep='';render()"><option value="">— اختاري —</option>${db.kids.map(k=>`<option value="${k.id}" ${k.id==cur?'selected':''}>${E(k.name)}</option>`).join('')}</select>`}
@@ -370,41 +347,33 @@ ${db.kids.map(k=>{
   const kSes=db.ses.filter(s=>s.cid==k.id);
   const gNames=[...new Set(kSes.flatMap(s=>s.goals.map(g=>g.name)).filter(Boolean))];
   const masteredCnt=gNames.filter(n=>masteryInfo(k.id,n).mastered).length;
-  return`<div class="c"><div class="row"><b>${E(k.name)}</b><span class="mu">${kSes.length} جلسة${masteredCnt?` • 🏆 ${masteredCnt} مُتقَن`:''}</span><button onclick="cur='${k.id}';go('new')">جلسة جديدة</button><button class="d" onclick="delKid('${k.id}')">${del==k.id?'تأكيد الحذف؟':'حذف'}</button></div></div>`;
+  const futCnt=db.bank.filter(b=>b.future&&b.cid===k.id).length;
+  return`<div class="c"><div class="row"><b>${E(k.name)}</b><span class="mu">${kSes.length} جلسة${masteredCnt?` • 🏆 ${masteredCnt} مُتقَن`:''}${futCnt?` • 📌 ${futCnt} مستقبلي`:''}</span><button onclick="cur='${k.id}';go('new')">جلسة جديدة</button><button onclick="cur='${k.id}';go('hist')">التقارير</button><button class="d sm" style="flex:0" onclick="delKid('${k.id}')">${del==k.id?'تأكيد؟':'حذف'}</button></div></div>`;
 }).join('')||'<p class="mu">لا يوجد أطفال بعد.</p>'}`}
 function addKid(){let n=$('kn').value.trim();if(!n)return msg('اكتبي الاسم');db.kids.push({id:uid(),name:n,birth:$('kb').value,dx:$('kd').value});save();render()}
 function delKid(id){if(del!=id){del=id;return render()}snap(1);db.del.kids.push(id);db.ses.filter(s=>s.cid==id).forEach(s=>db.del.ses.push(s.id));db.kids=db.kids.filter(k=>k.id!=id);db.ses=db.ses.filter(s=>s.cid!=id);del='';save();render()}
 
 // ===== New Session View =====
 const eg=()=>({name:'',goal:'',ex:'',level:'',ind:'م',deg:'بدون',env:'spec',c:0,t:10,date:window._sd||today()});
-function onIndChange(sel){
-  const card=sel.closest('[data-g]');
-  const degSel=card.querySelector('[data-f=deg]');
-  if(sel.value==='م')degSel.value='بدون';
-  else if(degSel.value==='بدون')degSel.value='جزئية';
-}
-function setResp(btn,val){
-  const card=btn.closest('[data-g]');
-  card.querySelector('[data-f=c]').value=val;
-  card.querySelector('[data-f=t]').value=10;
-  live();
-}
+function onIndChange(sel){const card=sel.closest('[data-g]');const degSel=card.querySelector('[data-f=deg]');if(sel.value==='م')degSel.value='بدون';else if(degSel.value==='بدون')degSel.value='جزئية'}
+function setResp(btn,val){const card=btn.closest('[data-g]');card.querySelector('[data-f=c]').value=val;card.querySelector('[data-f=t]').value=10;live()}
 function saveGoalToBank(btn){
   const d=btn.closest('[data-g]');
-  const name=d.querySelector('[data-f=name]').value.trim();
-  const ex=d.querySelector('[data-f=ex]').value.trim();
-  const goal=d.querySelector('[data-f=goal]').value.trim();
-  const level=d.querySelector('[data-f=level]').value.trim();
+  const name=d.querySelector('[data-f=name]').value.trim(),ex=d.querySelector('[data-f=ex]').value.trim(),goal=d.querySelector('[data-f=goal]').value.trim(),level=d.querySelector('[data-f=level]').value.trim();
   if(!name&&!ex)return msg('اكتبي اسم الهدف أو التمرين أولاً');
-  if(db.bank.some(b=>b.name===name&&b.ex===ex&&b.goal===goal))return msg('هذا الهدف موجود بالفعل في بنك الأهداف');
-  db.bank.push({id:uid(),name,ex,goal,level});
+  if(db.bank.some(b=>b.name===name&&b.ex===ex&&b.goal===goal&&!b.future))return msg('هذا الهدف موجود بالفعل في بنك الأهداف');
+  db.bank.push({id:uid(),cat:'أهدافي',name,ex,goal,level,future:false,cid:''});
   save();msg('تم حفظ الهدف في 📚 بنك الأهداف ✔');
 }
-function addFromBank(){
-  const sel=$('bankPick');
-  if(!sel||!sel.value)return msg('اختاري هدفاً من القائمة أولاً');
-  const b=db.bank.find(x=>x.id===sel.value);
-  if(!b)return;
+function addFromBank(bankId){
+  const id=bankId||($('bankPick')?$('bankPick').value:'');
+  if(!id)return msg('اختاري هدفاً من القائمة أولاً');
+  const b=db.bank.find(x=>x.id===id);if(!b)return;
+  if(view!=='new'){
+    if(b.cid)cur=b.cid;
+    draft=[{name:b.name,goal:b.goal,ex:b.ex,level:b.level,ind:'م',deg:'بدون',env:'spec',c:0,t:10,date:today()}];
+    view='new';render();msg('تم تجهيز الهدف في جلسة جديدة ✔');return;
+  }
   draft=rd();
   const dVal=$('sd')?$('sd').value:today();
   const newG={name:b.name,goal:b.goal,ex:b.ex,level:b.level,ind:'م',deg:'بدون',env:'spec',c:0,t:10,date:dVal};
@@ -440,11 +409,7 @@ function live(){document.querySelectorAll('[data-g]').forEach(d=>{
   let c=+d.querySelector('[data-f=c]').value||0,t=+d.querySelector('[data-f=t]').value||10,g={c,t},p=d.querySelector('.pr');
   const prc=pct(g),ok=pass(g);
   p.innerHTML=`نسبة الاستجابة: <b>${prc}%</b> (${c} من ${t}) <span class="b ${ok?'ok':'no'}">${ok?'تم الاجتياز ✅':'لم يتم الاجتياز بعد'}</span>`;
-  d.querySelectorAll('[data-sc]').forEach(b=>{
-    const n=+b.dataset.sc;
-    b.classList.remove('sel','sel-ok');
-    if(t===10&&n===c)b.classList.add(ok?'sel-ok':'sel');
-  });
+  d.querySelectorAll('[data-sc]').forEach(b=>{const n=+b.dataset.sc;b.classList.remove('sel','sel-ok');if(t===10&&n===c)b.classList.add(ok?'sel-ok':'sel')});
 })}
 function addG(){draft=rd();if(draft.length>=4)msg('يفضل 1–4 أهداف فقط في الجلسة');if(draft.length<6)draft.push(eg());vNew(1)}
 function rmG(i){draft=rd();draft.splice(i,1);vNew(1)}
@@ -464,28 +429,41 @@ function vNew(keep){
   const npVal=keep&&$('snp')?$('snp').value:'';
   const lastSes=cur?db.ses.filter(s=>s.cid==cur).sort((a,b)=>b.date.localeCompare(a.date))[0]:null;
   const reminderHtml=lastSes&&lastSes.nextPlan?`<div class="alert"><b>🔔 تذكير خطة الجلسة (من جلسة ${E(lastSes.date)}):</b><br>${E(lastSes.nextPlan)}</div>`:'';
-  const bankPicker=db.bank.length?`<div class="row" style="margin-top:8px"><select id="bankPick"><option value="">— اختاري هدفاً محفوظاً من بنك الأهداف —</option>${db.bank.map(b=>`<option value="${b.id}">${E(b.name)}${b.ex?' — '+E(b.ex):''}</option>`).join('')}</select><button type="button" style="flex:0;white-space:nowrap" onclick="addFromBank()">📚 إضافة من البنك</button></div>`:'';
+  const kidFuture=cur?db.bank.filter(b=>b.future&&b.cid===cur):[];
+  const futureBanner=kidFuture.length?`<div class="c" style="border-color:var(--gd)"><b>📌 أهداف مستقبلية مخططة لهذا الطفل:</b><div class="chips">${kidFuture.map(b=>`<button type="button" class="chip" onclick="addFromBank('${b.id}')">➕ ${E(b.name)}${b.ex?' ('+E(b.ex)+')':''}</button>`).join('')}</div></div>`:'';
+  const readyBank=db.bank.filter(b=>!b.future);
+  const bankPicker=`<div class="row" style="margin-top:8px"><select id="bankPick"><option value="">— اختاري هدفاً جاهزاً من بنك الأهداف (${readyBank.length}) —</option>${readyBank.map(b=>`<option value="${b.id}">[${E(b.cat||'عام')}] ${E(b.name)}${b.ex?' — '+E(b.ex):''}</option>`).join('')}</select><button type="button" class="p" style="flex:0;white-space:nowrap" onclick="addFromBank()">📚 إضافة بضغطة</button></div>`;
   $('app').innerHTML=`<div class="c">${kidSel()}
     <div class="g" style="margin-top:8px">
       <div><label>تاريخ الجلسة</label><input id="sd" type="date" value="${window._sd||today()}" onchange="window._sd=this.value"></div>
       <div style="display:flex;align-items:flex-end"><button type="button" style="width:100%" onclick="copyLastGoals()">📋 نسخ أهداف آخر جلسة</button></div>
     </div>
     ${bankPicker}
-  </div>${reminderHtml}${gs.map(gRow).join('')}
-<datalist id="dl"><option>الذاكرة العاملة<option>الانتباه<option>الذاكرة البصرية<option>الذاكرة السمعية<option>المرونة<option>التسلسل${db.bank.map(b=>`<option value="${E(b.name)}">`).join('')}</datalist>
+  </div>${reminderHtml}${futureBanner}${gs.map(gRow).join('')}
+<datalist id="dl">${[...new Set(db.bank.map(b=>b.name).filter(Boolean))].map(n=>`<option value="${E(n)}">`).join('')}</datalist>
 <p><button type="button" onclick="addG()">➕ إضافة هدف</button></p>
 <div class="c">
   <label>ملاحظات الجلسة</label>${vfArea('id="sn"','',snVal,'اكتبي أو سجّلي بالصوت 🎤')}
   <label style="margin-top:8px">التمرين المنزلي لولي الأمر</label>${vfArea('id="sh"','',shVal,'اكتبي أو سجّلي بالصوت 🎤')}
-  <label style="margin-top:8px">🎯 مقترح وخطة الجلسة القادمة (تذكير لكِ)</label>${vfArea('id="snp"','',npVal,'سيظهر كتذكير تلقائي عند فتح الجلسة القادمة لهذا الطفل 🎤')}
+  <label style="margin-top:8px">🎯 مقترح وخطة الجلسة القادمة (تنبيه تلقائي لكِ)</label>${vfArea('id="snp"','',npVal,'سيظهر كتذكير تلقائي عند فتح الجلسة القادمة لهذا الطفل 🎤')}
 </div>
 <button class="p" onclick="saveS()">💾 حفظ الجلسة</button>`;live()}
 
-function saveS(){let c=$('ks').value;if(!c)return msg('اختاري الطفل');let gs=rd().filter(g=>g.name||g.ex||g.goal);if(!gs.length)return msg('اكتبي هدفاً واحداً على الأقل');
- const sDate=$('sd').value||today();
- gs.forEach(g=>{if(!g.date)g.date=sDate});
- db.ses.push({id:uid(),cid:c,date:sDate,createdAt:new Date().toISOString(),notes:$('sn').value,home:$('sh').value,nextPlan:$('snp').value.trim(),goals:gs});
- cur=c;save();draft=null;msg('تم حفظ الجلسة ✔');view='hist';render()}
+function saveS(){
+  let c=$('ks').value;if(!c)return msg('اختاري الطفل');
+  let gs=rd().filter(g=>g.name||g.ex||g.goal);if(!gs.length)return msg('اكتبي هدفاً واحداً على الأقل');
+  const sDate=$('sd').value||today();
+  gs.forEach(g=>{if(!g.date)g.date=sDate});
+  db.ses.push({id:uid(),cid:c,date:sDate,createdAt:new Date().toISOString(),notes:$('sn').value,home:$('sh').value,nextPlan:$('snp').value.trim(),goals:gs});
+  cur=c;save();draft=null;
+  // Automatic Mastery Alert!
+  const masteredNow=gs.map(g=>({n:g.name,m:masteryInfo(c,g.name)})).find(x=>x.m.mastered);
+  const streakNow=gs.map(g=>({n:g.name,m:masteryInfo(c,g.name)})).find(x=>x.m.streakMastered&&!x.m.mastered);
+  if(masteredNow)msg(`🏆 مبروك! تم إتقان وتعميم «${masteredNow.n}» في 3 بيئات بنسبة ≥${db.set.thr}%`);
+  else if(streakNow)msg(`⭐ ممتاز! «${streakNow.n}» اجتاز 3 جلسات متتالية — جاهز للتعميم في باقي البيئات`);
+  else msg('تم حفظ الجلسة ✔');
+  view='hist';render();
+}
 
 // ===== History, Session Report & Monthly Summary Report =====
 function vHist(){
@@ -495,17 +473,16 @@ function vHist(){
     ${cur?`<div class="row" style="margin-top:10px;padding-top:10px;border-top:1px solid var(--bd)">
       <div><label>📊 التقرير الشهري المجمّع لولي الأمر</label><input id="rm" type="month" value="${E(mVal)}" onchange="window._rm=this.value"></div>
       <div style="flex:0;align-self:flex-end"><button class="okb" style="white-space:nowrap" onclick="showMonthlyRep()">📊 عرض التقرير الشهري</button></div>
-    </div>`:''}
+    </div>`:'<p class="mu" style="margin:6px 0 0">اختاري طفلاً لعرض جلساته والتقرير الشهري المجمّع.</p>'}
   </div>${rep}${cur?ss.map(s=>`<div class="c"><div class="row"><b>📅 ${s.date}</b><span class="mu">${s.goals.length} أهداف — اجتياز ${s.goals.filter(pass).length}/${s.goals.length}</span><button onclick="showRep('${s.id}')">تقرير</button><button class="d" onclick="delS('${s.id}')">${del==s.id?'تأكيد؟':'حذف'}</button></div>${s.nextPlan?`<div class="mu" style="margin-top:4px">🎯 خطة القادمة: ${E(s.nextPlan)}</div>`:''}</div>`).join('')||'<p class="mu">لا توجد جلسات.</p>':''}`}
 function delS(id){if(del!=id){del=id;return render()}snap(1);db.del.ses.push(id);db.ses=db.ses.filter(s=>s.id!=id);del='';save();rep='';render()}
 
 function txt(s){
-  let k=kid(s.cid);
-  const sig=db.set.sig||DEFAULT_SIG;
+  let k=kid(s.cid);const sig=db.set.sig||DEFAULT_SIG;
   return`📋 تقرير جلسة — برنامج الأهداف\nالطفل: ${k?k.name:''}\nتاريخ الجلسة: ${s.date}\n\n`+
     s.goals.map((g,i)=>{
       const m=masteryInfo(s.cid,g.name);
-      return`${i+1}) ${g.name||'هدف'}${m.mastered?' 🏆 (مُتقَن ومُعمَّم)':''}\n📅 التاريخ: ${g.date||s.date} | البيئة: ${envLabel(g)}\nالتمرين: ${g.ex||'-'} (المستوى: ${g.level||'-'})`+
+      return`${i+1}) ${g.name||'هدف'}${m.mastered?' 🏆 (مُتقَن ومُعمَّم 3/3 بيئات)':(m.streakMastered?' ⭐ (3 جلسات متتالية)':'')}\n📅 التاريخ: ${g.date||s.date} | البيئة: ${envLabel(g)}\nالتمرين: ${g.ex||'-'} (المستوى: ${g.level||'-'})`+
         (g.goal?`\nشرح التمرين: ${g.goal}`:'')+
         `\nالمساعدة: ${H[g.ind]||'-'} — درجة المساعدة: ${degLabel(g)}\nالاستجابة: ${g.c} من ${g.t} = ${pct(g)}% — ${pass(g)?'تم الاجتياز ✅':'لم يتم الاجتياز بعد'}`;
     }).join('\n\n')+
@@ -514,29 +491,19 @@ function txt(s){
     `\n\n──────────────\n✍️ أخصائية اضطرابات التعلم: ${sig}`;
 }
 function showRep(id){
-  let s=db.ses.find(x=>x.id==id),k=kid(s.cid);
-  const sig=db.set.sig||DEFAULT_SIG;
+  let s=db.ses.find(x=>x.id==id),k=kid(s.cid);const sig=db.set.sig||DEFAULT_SIG;
   window._rt=txt(s);
   rep=`<div class="c" style="border-color:var(--pr)">
     <div class="rep-head">
-      <div class="brand">
-        ${logoHtml('rep-logo')}
-        <div>
-          <h2 style="margin:0">تقرير جلسة — ${E(k?k.name:'')}</h2>
-          <div class="mu">برنامج الأهداف • تاريخ الجلسة: ${E(s.date)}</div>
-        </div>
-      </div>
-      <div style="text-align:left">
-        <div class="mu">أخصائية اضطرابات التعلم</div>
-        <div class="sig-name">${E(sig)}</div>
-      </div>
+      <div class="brand">${logoHtml('rep-logo')}<div><h2 style="margin:0">تقرير جلسة — ${E(k?k.name:'')}</h2><div class="mu">برنامج الأهداف • تاريخ الجلسة: ${E(s.date)}</div></div></div>
+      <div style="text-align:left"><div class="mu">أخصائية اضطرابات التعلم</div><div class="sig-name">${E(sig)}</div></div>
     </div>
     <table>
       <tr><th>الهدف وشرح التمرين</th><th>التمرين / المستوى</th><th>التاريخ والبيئة</th><th>المساعدة ودرجتها</th><th>الاستجابة</th><th>الاجتياز</th></tr>
       ${s.goals.map(g=>{
         const m=masteryInfo(s.cid,g.name);
         return`<tr>
-          <td><b>${E(g.name)}</b>${m.mastered?' <span class="b gold">🏆 مُتقَن</span>':''}${g.goal?`<br><span class="mu">${E(g.goal)}</span>`:''}</td>
+          <td><b>${E(g.name)}</b>${m.mastered?' <span class="b gold">🏆 مُتقَن</span>':(m.streakMastered?' <span class="b info">⭐ 3 متتالية</span>':'')}${g.goal?`<br><span class="mu">${E(g.goal)}</span>`:''}</td>
           <td>${E(g.ex)}${g.level?`<br><span class="mu">${E(g.level)}</span>`:''}</td>
           <td>${E(g.date||s.date)}<br><span class="mu">${E(envLabel(g))}</span></td>
           <td>${H[g.ind]||'-'}<br><span class="mu">${E(degLabel(g))}</span></td>
@@ -549,10 +516,7 @@ function showRep(id){
     ${s.notes?`<p><b>📝 ملاحظات:</b><br>${E(s.notes)}</p>`:''}
     <div class="rep-sig">
       <div><span class="mu">تاريخ إصدار التقرير:</span> <b>${today()}</b></div>
-      <div style="text-align:left">
-        <div class="mu">التوقيع / الإمضاء</div>
-        <div class="sig-name">✍️ أ/ ${E(sig)}</div>
-      </div>
+      <div style="text-align:left"><div class="mu">التوقيع / الإمضاء</div><div class="sig-name">✍️ أ/ ${E(sig)}</div></div>
     </div>
     <div class="np btns" style="margin-top:12px">
       <button class="p" onclick="cp(window._rt)">📋 نسخ نص التقرير لواتساب</button>
@@ -564,24 +528,14 @@ function showRep(id){
 }
 
 function showMonthlyRep(){
-  const m=($('rm')?$('rm').value:window._rm)||thisMonth();
-  window._rm=m;
-  const k=kid(cur);
-  const sig=db.set.sig||DEFAULT_SIG;
+  const m=($('rm')?$('rm').value:window._rm)||thisMonth();window._rm=m;
+  const k=kid(cur);const sig=db.set.sig||DEFAULT_SIG;
   const ss=db.ses.filter(s=>s.cid==cur&&(s.date||'').startsWith(m)).sort((a,b)=>a.date.localeCompare(b.date));
   if(!ss.length)return msg('لا توجد جلسات مسجلة في هذا الشهر');
-  const byGoal={};
-  const sesAvgPts=[];
+  const byGoal={},sesAvgPts=[];
   ss.forEach(s=>{
-    if(s.goals.length){
-      const avg=Math.round(s.goals.reduce((a,g)=>a+pct(g),0)/s.goals.length);
-      sesAvgPts.push({d:s.date,p:avg,ok:avg>=db.set.thr});
-    }
-    s.goals.forEach(g=>{
-      const n=String(g.name||'هدف').trim();
-      if(!byGoal[n])byGoal[n]=[];
-      byGoal[n].push({date:g.date||s.date,p:pct(g),ok:pass(g),ind:g.ind,deg:degLabel(g),env:envLabel(g)});
-    });
+    if(s.goals.length){const avg=Math.round(s.goals.reduce((a,g)=>a+pct(g),0)/s.goals.length);sesAvgPts.push({d:s.date,p:avg,ok:avg>=db.set.thr})}
+    s.goals.forEach(g=>{const n=String(g.name||'هدف').trim();if(!byGoal[n])byGoal[n]=[];byGoal[n].push({date:g.date||s.date,p:pct(g),ok:pass(g)})});
   });
   const goalNames=Object.keys(byGoal);
   const totalTrials=goalNames.reduce((a,n)=>a+byGoal[n].length,0);
@@ -592,24 +546,15 @@ function showMonthlyRep(){
   window._rt=`📊 التقرير الشهري المجمّع — برنامج الأهداف\nالطفل: ${k?k.name:''}\nالشهر: ${m}\nعدد الجلسات: ${ss.length} | متوسط الاستجابة: ${avgAll}% | أهداف مُتقَنة ومُعمَّمة: ${masteredList.length}\n\n`+
     goalNames.map((n,i)=>{
       const arr=byGoal[n],first=arr[0].p,last=arr[arr.length-1].p,mi=masteryInfo(cur,n);
-      return`${i+1}) ${n} (${arr.length} تسجيلات)\nالتطور: من ${first}% ← ${last}%\nالتعميم (استقلالية ≥${db.set.thr}%): ${mi.count}/3 بيئات ${mi.mastered?'🏆 مُتقَن ومُعمَّم':''}`;
+      return`${i+1}) ${n} (${arr.length} تسجيلات)\nالتطور: من ${first}% ← ${last}%\nالتعميم (استقلالية ≥${db.set.thr}%): ${mi.count}/3 بيئات ${mi.mastered?'🏆 مُتقَن ومُعمَّم':(mi.streakMastered?'⭐ 3 جلسات متتالية':'')}`;
     }).join('\n\n')+
     (lastHome?`\n\n🏠 آخر تمرين منزلي مقترح:\n${lastHome.home}`:'')+
     `\n\n──────────────\n✍️ أخصائية اضطرابات التعلم: ${sig}`;
 
   rep=`<div class="c" style="border-color:var(--ok)">
     <div class="rep-head">
-      <div class="brand">
-        ${logoHtml('rep-logo')}
-        <div>
-          <h2 style="margin:0">📊 التقرير الشهري المجمّع — ${E(k?k.name:'')}</h2>
-          <div class="mu">الشهر: ${E(m)}${k&&k.dx?' • '+E(k.dx):''}</div>
-        </div>
-      </div>
-      <div style="text-align:left">
-        <div class="mu">أخصائية اضطرابات التعلم</div>
-        <div class="sig-name">${E(sig)}</div>
-      </div>
+      <div class="brand">${logoHtml('rep-logo')}<div><h2 style="margin:0">📊 التقرير الشهري المجمّع — ${E(k?k.name:'')}</h2><div class="mu">الشهر: ${E(m)}${k&&k.dx?' • '+E(k.dx):''}</div></div></div>
+      <div style="text-align:left"><div class="mu">أخصائية اضطرابات التعلم</div><div class="sig-name">${E(sig)}</div></div>
     </div>
     <div class="stats">
       <div class="stat"><b>${ss.length}</b><span class="mu">جلسات الشهر</span></div>
@@ -623,11 +568,9 @@ function showMonthlyRep(){
       ${goalNames.map(n=>{
         const arr=byGoal[n],first=arr[0].p,last=arr[arr.length-1].p,mi=masteryInfo(cur,n);
         return`<tr>
-          <td><b>${E(n)}</b></td>
-          <td>${arr.length}</td>
-          <td>${first}% ← <b>${last}%</b></td>
+          <td><b>${E(n)}</b></td><td>${arr.length}</td><td>${first}% ← <b>${last}%</b></td>
           <td>${ENV_KEYS.map(ek=>`<span class="pill ${mi.envs[ek]?'done':''}">${mi.envs[ek]?'✅':'⏳'} ${ENV[ek]}</span>`).join('')}</td>
-          <td>${mi.mastered?'<span class="b gold">🏆 مُتقَن</span>':(last>=db.set.thr?'<span class="b ok">اجتياز</span>':'<span class="b no">قيد التدريب</span>')}</td>
+          <td>${mi.mastered?'<span class="b gold">🏆 مُتقَن</span>':(mi.streakMastered?'<span class="b info">⭐ 3 متتالية</span>':(last>=db.set.thr?'<span class="b ok">اجتياز</span>':'<span class="b no">قيد التدريب</span>'))}</td>
         </tr>`;
       }).join('')}
     </table>
@@ -635,10 +578,7 @@ function showMonthlyRep(){
     ${lastHome?`<p><b>🏠 التوصية / التمرين المنزلي:</b><br>${E(lastHome.home)}</p>`:''}
     <div class="rep-sig">
       <div><span class="mu">تاريخ إصدار التقرير:</span> <b>${today()}</b></div>
-      <div style="text-align:left">
-        <div class="mu">التوقيع / الإمضاء</div>
-        <div class="sig-name">✍️ أ/ ${E(sig)}</div>
-      </div>
+      <div style="text-align:left"><div class="mu">التوقيع / الإمضاء</div><div class="sig-name">✍️ أ/ ${E(sig)}</div></div>
     </div>
     <div class="np btns" style="margin-top:12px">
       <button class="p" onclick="cp(window._rt)">📋 نسخ التقرير الشهري لواتساب</button>
@@ -649,13 +589,10 @@ function showMonthlyRep(){
   render();scrollTo(0,0);
 }
 
-async function shareRep(){
-  if(navigator.share){try{await navigator.share({title:'تقرير — برنامج الأهداف',text:window._rt});return}catch(e){if(e&&e.name==='AbortError')return}}
-  cp(window._rt);
-}
+async function shareRep(){if(navigator.share){try{await navigator.share({title:'تقرير — برنامج الأهداف',text:window._rt});return}catch(e){if(e&&e.name==='AbortError')return}}cp(window._rt)}
 async function cp(t){try{await navigator.clipboard.writeText(t);msg('تم النسخ ✔')}catch(e){let a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');msg('تم النسخ ✔')}catch(x){msg('انسخي النص يدوياً')}a.remove()}}
 
-// ===== Progress & 3-Environment Mastery =====
+// ===== Progress & Dual Mastery =====
 function vProg(){
   let ss=db.ses.filter(s=>s.cid==cur).sort((a,b)=>a.date.localeCompare(b.date));
   let names=[...new Set(ss.flatMap(s=>s.goals.map(g=>g.name)).filter(Boolean))];
@@ -665,10 +602,10 @@ function vProg(){
   pts.sort((a,b)=>a.d.localeCompare(b.d));
   const passCount=pts.filter(x=>x.ok).length;
   const mi=masteryInfo(cur,gn);
-  $('app').innerHTML=`<div class="c">${kidSel()}${names.length?`<label style="margin-top:8px">الهدف</label><select onchange="window._gn=this.value;render()">${names.map(n=>{const m=masteryInfo(cur,n);return`<option value="${E(n)}" ${n==gn?'selected':''}>${E(n)}${m.mastered?' 🏆 (مُتقَن)':''}</option>`}).join('')}</select>`:''}</div>
+  $('app').innerHTML=`<div class="c">${kidSel()}${names.length?`<label style="margin-top:8px">الهدف</label><select onchange="window._gn=this.value;render()">${names.map(n=>{const m=masteryInfo(cur,n);return`<option value="${E(n)}" ${n==gn?'selected':''}>${E(n)}${m.mastered?' 🏆 (مُتقَن)':(m.streakMastered?' ⭐ (3 متتالية)':'')}</option>`}).join('')}</select>`:''}</div>
   ${pts.length?`<div class="c" style="border-color:${mi.mastered?'var(--gd)':'var(--bd)'}">
-    <h2>🏆 معيار الإتقان والتعميم (${mi.count}/3 بيئات)</h2>
-    <p class="mu">يتحقق الإتقان عند اجتياز الهدف بنسبة <b>${db.set.thr}% فأكثر</b> <b>باستقلالية</b> في 3 بيئات (الأخصائي + الأهل + أخصائي آخر للتعميم):</p>
+    <h2>🏆 معيار الإتقان والتعميم (${mi.count}/3 بيئات • ${mi.streak} جلسات متتالية)</h2>
+    <p class="mu">يتحقق الإتقان الكامل عند اجتياز الهدف بنسبة <b>${db.set.thr}% فأكثر باستقلالية</b> في 3 بيئات (الأخصائي الأساسي + الأهل + أخصائي آخر للتعميم)، ويظهر تنبيه تلقائي عند 3 جلسات متتالية بمساعدة متلاشية أو مستقل:</p>
     ${masteryBadgesHtml(mi)}
   </div>
   <div class="c">${chartInner(pts)}<p class="mu">🟢 تم الاجتياز &nbsp; 🔴 لم يتم بعد &nbsp;— آخر نسبة: <b>${pts[pts.length-1].p}%</b></p></div>
@@ -685,26 +622,42 @@ function chartInner(p){const W=360,Hh=220,L=34,R=12,T=14,B=44,x=i=>L+(p.length<2
  p.forEach((q,i)=>s+=`<circle cx="${x(i)}" cy="${y(q.p)}" r="5" fill="${q.ok?'var(--ok)':'var(--no)'}"/><text x="${x(i)}" y="${y(q.p)-9}" font-size="10" text-anchor="middle" fill="var(--tx)">${q.p}%</text><text x="${x(i)}" y="${Hh-24}" font-size="9" text-anchor="middle" fill="var(--mu)" transform="rotate(-30 ${x(i)} ${Hh-24})">${q.d.slice(5)}</text>`);
  return s+'</svg>'}
 
-// ===== Goal Bank (مكتبة الأهداف والتمارين الجاهزة) =====
+// ===== Goal Bank (مكتبة الأهداف والتمارين الجاهزة + الأهداف المستقبلية) =====
 function vBank(){
-  $('app').innerHTML=`<div class="c"><h2>📚 إضافة هدف إلى بنك الأهداف</h2>
-    <p class="mu">احفظي أهدافكِ وتمارينكِ المتكررة هنا لاختيارها بضغطة واحدة داخل أي جلسة جديدة.</p>
+  const ready=db.bank.filter(b=>!b.future);
+  const future=db.bank.filter(b=>b.future);
+  const cats=['الكل',...new Set(ready.map(b=>b.cat||'أهدافي'))];
+  const filteredReady=bankCat==='الكل'?ready:ready.filter(b=>(b.cat||'أهدافي')===bankCat);
+  $('app').innerHTML=`<div class="c">
+    <div class="btns" style="margin-top:0">
+      <button class="${bankTab==='ready'?'p':''}" onclick="bankTab='ready';render()">📚 مكتبة الأهداف الجاهزة (${ready.length})</button>
+      <button class="${bankTab==='future'?'p':''}" onclick="bankTab='future';render()">📌 أهداف مستقبلية (${future.length})</button>
+    </div>
+    <h2 style="margin-top:8px">${bankTab==='future'?'📌 إضافة هدف مستقبلي للمكتبة':'➕ إضافة هدف وتمارين إلى البنك'}</h2>
     <div class="g">
       <div><label>اسم الهدف</label>${vfInput('id="bn"','','','مثلاً: الذاكرة السمعية')}</div>
       <div><label>اسم التمرين</label>${vfInput('id="be"','','','اسم النشاط')}</div>
       <div class="w"><label>شرح التمرين</label>${vfArea('id="bg"','','','خطوات تنفيذ التمرين 🎤')}</div>
-      <div class="w"><label>المستوى الافتراضي</label>${vfInput('id="bl"','','','سهل / متوسط / متقدم')}</div>
+      <div><label>المجال / التصنيف</label>${vfInput('id="bc"','',bankTab==='future'?'مستقبلي':'أهدافي','الانتباه / الذاكرة / القراءة...')}</div>
+      <div><label>المستوى الافتراضي</label>${vfInput('id="bl"','','','سهل / متوسط / متقدم')}</div>
+      ${bankTab==='future'?`<div class="w"><label>مرتبط بطفل محدد؟ (اختياري — سيظهر له تلقائياً عند فتح جلسة جديدة)</label><select id="bkid"><option value="">— هدف مستقبلي عام لكل الأطفال —</option>${db.kids.map(k=>`<option value="${k.id}" ${k.id==cur?'selected':''}>${E(k.name)}</option>`).join('')}</select></div>`:''}
     </div>
-    <p><button class="p" onclick="addBank()">💾 حفظ في بنك الأهداف</button></p>
+    <p><button class="p" onclick="addBank(${bankTab==='future'})">💾 ${bankTab==='future'?'حفظ كهدف مستقبلي':'حفظ في بنك الأهداف'}</button></p>
   </div>
-  ${db.bank.map(b=>`<div class="c"><div class="row"><div><b>${E(b.name)}</b>${b.ex?' — '+E(b.ex):''}${b.level?` <span class="pill">${E(b.level)}</span>`:''}${b.goal?`<div class="mu">${E(b.goal)}</div>`:''}</div><button class="d sm" style="flex:0" onclick="delBank('${b.id}')">حذف</button></div></div>`).join('')||'<p class="mu">بنك الأهداف فارغ حالياً. يمكنكِ إضافة أهداف من هنا أو بالضغط على «📚 حفظ في البنك» أثناء تسجيل أي جلسة.</p>'}`;
+  ${bankTab==='ready'?`<div class="chips">${cats.map(c=>`<button type="button" class="chip ${bankCat===c?'on':''}" onclick="bankCat='${E(c)}';render()">${E(c)}</button>`).join('')}</div>
+  ${filteredReady.map(b=>`<div class="c"><div class="row"><div><span class="pill">${E(b.cat||'أهدافي')}</span> <b>${E(b.name)}</b>${b.ex?' — '+E(b.ex):''}${b.level?` <span class="pill">${E(b.level)}</span>`:''}${b.goal?`<div class="mu" style="margin-top:4px">${E(b.goal)}</div>`:''}</div><div style="flex:0;display:flex;gap:6px"><button class="p sm" style="white-space:nowrap" onclick="addFromBank('${b.id}')">➕ استخدام في جلسة</button><button class="d sm" onclick="delBank('${b.id}')">حذف</button></div></div></div>`).join('')||'<p class="mu">لا توجد أهداف في هذا التصنيف.</p>'}`
+  :`${future.map(b=>{
+    const kn=b.cid&&kid(b.cid)?kid(b.cid).name:'عام';
+    return`<div class="c" style="border-color:var(--gd)"><div class="row"><div><span class="b gold">📌 مستقبلي (${E(kn)})</span> <b>${E(b.name)}</b>${b.ex?' — '+E(b.ex):''}${b.goal?`<div class="mu" style="margin-top:4px">${E(b.goal)}</div>`:''}</div><div style="flex:0;display:flex;gap:6px"><button class="okb sm" style="white-space:nowrap" onclick="addFromBank('${b.id}')">▶ بدء التدريب</button><button class="sm" style="white-space:nowrap" onclick="promoteFuture('${b.id}')">نقل للبنك</button><button class="d sm" onclick="delBank('${b.id}')">حذف</button></div></div></div>`;
+  }).join('')||'<p class="mu">لا توجد أهداف مستقبلية بعد. يمكنكِ كتابة أي هدف مستقبلي للطفل أو للمكتبة العامة هنا والبدء به بضغطة واحدة لاحقاً.</p>'}`}`;
 }
-function addBank(){
-  const name=$('bn').value.trim(),ex=$('be').value.trim(),goal=$('bg').value.trim(),level=$('bl').value.trim();
+function addBank(isFuture){
+  const name=$('bn').value.trim(),ex=$('be').value.trim(),goal=$('bg').value.trim(),level=$('bl').value.trim(),cat=($('bc')?$('bc').value.trim():'')||'أهدافي',cid=isFuture&&$('bkid')?$('bkid').value:'';
   if(!name&&!ex)return msg('اكتبي اسم الهدف أو التمرين');
-  db.bank.push({id:uid(),name,ex,goal,level});
-  save();msg('تمت الإضافة إلى بنك الأهداف ✔');render();
+  db.bank.unshift({id:uid(),cat,name,ex,goal,level,future:!!isFuture,cid});
+  save();msg(isFuture?'تم حفظ الهدف المستقبلي 📌':'تمت الإضافة إلى بنك الأهداف ✔');render();
 }
+function promoteFuture(id){const b=db.bank.find(x=>x.id===id);if(b){b.future=false;save();msg('تم نقل الهدف إلى المكتبة الجاهزة ✔');render()}}
 function delBank(id){snap(1);db.del.bank.push(id);db.bank=db.bank.filter(b=>b.id!==id);save();render()}
 
 // ===== Settings, Automatic Cloud Sync, Manual Backup, Signature & Logo =====
@@ -712,13 +665,12 @@ function vSet(){let sn=[];try{sn=JSON.parse(localStorage.getItem(S)||'[]')}catch
  const lastTxt=syncCfg.lastSync?new Date(syncCfg.lastSync).toLocaleString('ar-EG'):'—';
  const syncCard=syncCfg.token?`<div class="c" style="border-color:var(--ok)">
    <h2>☁️ المزامنة السحابية مفعّلة تلقائياً ✅</h2>
-   <p class="mu">أي طفل أو جلسة أو هدف تسجّلينه هنا يُحفظ تلقائياً في سحابتكِ الخاصة (ملف سري على حسابكِ في GitHub) ويظهر فوراً على الفون واللاب معاً.<br>آخر مزامنة: <b>${lastTxt}</b></p>
+   <p class="mu">أي طفل أو جلسة أو هدف تسجّلينه هنا يُحفظ تلقائياً في سحابتكِ الخاصة ويظهر فوراً على الفون واللاب معاً.<br>آخر مزامنة: <b>${lastTxt}</b></p>
    <div class="btns">
      <button class="okb" onclick="syncNow(true)">🔄 مزامنة الآن</button>
      <button class="p" onclick="copyDeviceCode()">🔗 نسخ كود ربط الجهاز الثاني</button>
      <button class="d" onclick="disconnectCloud()">فصل المزامنة</button>
    </div>
-   <p class="mu">لربط الجهاز الثاني (الموبايل أو اللاب): اضغطي <b>«نسخ كود ربط الجهاز الثاني»</b>، أرسليه لنفسك (واتساب)، ثم الصقيه في خانة المزامنة على الجهاز الثاني مرة واحدة فقط.</p>
  </div>`:`<div class="c" style="border-color:var(--pr)">
    <h2>☁️ تفعيل المزامنة التلقائية بين الفون واللاب</h2>
    <p class="mu">تُحفظ سجلات الأطفال والجلسات وبنك الأهداف تلقائياً في ملف سري خاص بكِ فقط، وتتحدث بين الفون واللاب فور كل حفظ.</p>
@@ -792,8 +744,7 @@ async function setPin(){let v=$('pp').value;db.set.pin=v?await hash(v):'';save()
 function backupFileName(){return`goals-backup-${today()}.json`}
 function dlBackup(){const blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=backupFileName();document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);msg('تم تحميل ملف السجلات ✔')}
 async function shareBackup(){const name=backupFileName(),data=JSON.stringify(db,null,2);try{const f=new File([data],name,{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({title:'نسخة احتياطية — برنامج الأهداف',files:[f]});msg('تمت المشاركة ✔');return}}catch(e){if(e&&e.name==='AbortError')return}dlBackup()}
-function applyImportedData(d,merge){if(!d||!Array.isArray(d.kids)||!Array.isArray(d.ses))throw 0;snap(1);if(!merge){db=normalizeDb(d);save();msg('تم الاستبدال الكامل ✔');render();return}
-db=mergeCloudDb(db,d);save();msg('تم الدمج الذكي ✔');render()}
+function applyImportedData(d,merge){if(!d||!Array.isArray(d.kids)||!Array.isArray(d.ses))throw 0;snap(1);if(!merge){db=normalizeDb(d);save();msg('تم الاستبدال الكامل ✔');render();return}db=mergeCloudDb(db,d);save();msg('تم الدمج الذكي ✔');render()}
 function impFromFile(merge){const f=$('impFile').files[0];if(!f)return msg('اختاري ملف .json أولاً');const r=new FileReader();r.onload=()=>{try{applyImportedData(JSON.parse(r.result),merge)}catch(e){msg('الملف غير صالح')}};r.readAsText(f)}
 function exp(){$('ex').value=JSON.stringify(db);$('ex').select();cp($('ex').value)}
 function imp(merge){try{applyImportedData(JSON.parse($('ex').value),merge)}catch(e){msg('النص غير صالح')}}
@@ -803,7 +754,7 @@ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPro
 async function installApp(){if(!deferredPrompt)return;deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;$('instBtn').style.display='none'}
 window.addEventListener('online',()=>{if(syncCfg.token)syncNow(false)});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&syncCfg.token)syncNow(false)});
-if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').then(reg=>reg.update()).catch(()=>{}))}
 render();
 if(syncCfg.token)syncNow(false);
 </script></body></html>
