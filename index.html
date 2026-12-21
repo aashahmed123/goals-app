@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<title>برنامج الأهداف</title>
-<meta name="description" content="برنامج الأهداف: أداة لأخصائية اضطرابات التعلم لتسجيل أهداف جلسات كل طفل، ونوع المساعدة، ونسبة الإجابات الصحيحة والاجتياز، مع رسم بياني للتقدم وتقرير لولي الأمر ونسخ احتياطية وقفل برقم سري.">
+<title>برنامج الأهداف — ندى أحمد الغريب</title>
+<meta name="description" content="برنامج الأهداف لأخصائية اضطرابات التعلم ندى أحمد الغريب: تسجيل أهداف جلسات كل طفل بالكتابة أو الصوت، درجة المساعدة، مقياس الاستجابة المئوي، تتبع تواريخ الاجتياز، ورسم بياني وتقرير لولي الأمر.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#2f6fed">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -14,83 +14,312 @@
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f6f7fb;--cd:#fff;--tx:#1c2430;--mu:#667085;--pr:#2f6fed;--ok:#12a150;--bd:#e3e7ee;--no:#d92d20}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12161d;--cd:#1b212b;--tx:#e8ecf2;--mu:#9aa5b5;--pr:#6c9bff;--ok:#3ccf82;--bd:#2c3442;--no:#ff7a70}}
 :root[data-theme="dark"]{--bg:#12161d;--cd:#1b212b;--tx:#e8ecf2;--mu:#9aa5b5;--pr:#6c9bff;--ok:#3ccf82;--bd:#2c3442;--no:#ff7a70}
-*{box-sizing:border-box}html,body{margin:0}body{background:var(--bg);color:var(--tx);font:16px/1.6 system-ui,"Segoe UI",Tahoma,Arial,sans-serif;max-width:820px;margin:auto;padding:12px 12px 80px}
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--bg);color:var(--tx);font:16px/1.6 system-ui,"Segoe UI",Tahoma,Arial,sans-serif;max-width:840px;margin:auto;padding:12px 12px 84px}
 .top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
-h1{font-size:20px;margin:6px 0}h2{font-size:17px;margin:4px 0 10px}
-nav{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 14px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand-logo{width:40px;height:40px;border-radius:10px;object-fit:contain;flex-shrink:0}
+h1{font-size:20px;margin:0}h2{font-size:17px;margin:4px 0 10px}
+.sub{font-size:12px;color:var(--mu);margin:0}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 14px}
 button,select,input,textarea{font:inherit;color:var(--tx);background:var(--cd);border:1px solid var(--bd);border-radius:10px;padding:9px 11px}
 input,select,textarea{width:100%}textarea{min-height:70px}
 button{cursor:pointer}button.p{background:var(--pr);color:#fff;border-color:var(--pr)}button.okb{background:var(--ok);color:#fff;border-color:var(--ok)}button.on{border-color:var(--pr);color:var(--pr);font-weight:700}button.d{color:var(--no)}
 .c{background:var(--cd);border:1px solid var(--bd);border-radius:14px;padding:12px;margin:10px 0}
 .g{display:grid;grid-template-columns:1fr 1fr;gap:8px}.g>.w{grid-column:1/-1}
-label{font-size:13px;color:var(--mu);display:block}.mu{color:var(--mu);font-size:13px}
+label{font-size:13px;color:var(--mu);display:block;margin-bottom:2px}.mu{color:var(--mu);font-size:13px}
 .b{display:inline-block;border-radius:20px;padding:2px 10px;font-size:13px;font-weight:700}.ok{background:#12a15022;color:var(--ok)}.no{background:#d92d2022;color:var(--no)}
 table{width:100%;border-collapse:collapse;font-size:14px}td,th{border:1px solid var(--bd);padding:6px;text-align:center}th{background:var(--bg)}
 .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>*{flex:1}
-.btns{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
-.btns button{flex:1;min-width:150px}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.btns button{flex:1;min-width:140px}
+.vf{display:flex;gap:6px;align-items:flex-start}.vf>input,.vf>textarea{flex:1}
+.mic{flex:0 0 auto!important;width:42px;height:42px;padding:0;display:inline-flex;align-items:center;justify-content:center;font-size:18px;border-radius:10px}
+.mic.rec{background:var(--no);color:#fff;border-color:var(--no);animation:pulse 1s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.55}}
+.scale{display:grid;grid-template-columns:repeat(11,1fr);gap:4px;margin:6px 0}
+.scale button{padding:7px 2px;font-size:13px;font-weight:700;border-radius:8px;min-width:0}
+.scale button.sel{background:var(--pr);color:#fff;border-color:var(--pr)}
+.scale button.sel-ok{background:var(--ok);color:#fff;border-color:var(--ok)}
+.rep-head{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:2px solid var(--pr);padding-bottom:10px;margin-bottom:12px}
+.rep-logo{width:56px;height:56px;border-radius:12px;object-fit:contain}
+.rep-sig{margin-top:16px;padding-top:12px;border-top:1px dashed var(--bd);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.sig-name{font-size:17px;font-weight:700;color:var(--pr)}
 svg{width:100%;height:auto;max-width:100%}
-@media print{nav,.np{display:none!important}body{background:#fff;color:#000}}
+@media (max-width:520px){.g{grid-template-columns:1fr}.scale{grid-template-columns:repeat(6,1fr)}}
+@media print{nav,.np,.mic{display:none!important}body{background:#fff;color:#000;padding:0;max-width:none}.c{border:none;padding:0;margin:0}}
 </style></head><body>
 <div class="top np">
-  <h1>📋 برنامج الأهداف</h1>
+  <div class="brand">
+    <div id="topLogo"></div>
+    <div>
+      <h1>برنامج الأهداف</h1>
+      <p class="sub">أخصائية اضطرابات التعلم: ندى أحمد الغريب</p>
+    </div>
+  </div>
   <button id="instBtn" class="p" style="display:none;padding:6px 12px;font-size:14px" onclick="installApp()">📲 تثبيت التطبيق</button>
 </div>
 <nav id="nav"></nav><div id="app"></div>
 <script>
-const K='goals_db_v1',S='goals_snap_v1',H={'م':'مستقل','ل':'مساعدة لفظية','ش':'مساعدة بالإشارة','ج':'مساعدة جسدية'};
-let db={kids:[],ses:[],set:{thr:80,pin:''}},cur='',view='kids',del='',unlocked=false,rep='',draft=null,deferredPrompt=null;
-try{let r=localStorage.getItem(K);if(r)db=Object.assign(db,JSON.parse(r))}catch(e){}
+const K='goals_db_v1',S='goals_snap_v1';
+const H={'م':'مستقل','ل':'مساعدة لفظية','ش':'مساعدة بالإشارة','ج':'مساعدة جسدية'};
+const DEG={'بدون':'بدون مساعدة (مستقل)','كلية':'مساعدة كلية','جزئية':'مساعدة جزئية','تلاشي':'تلاشي تدريجي (شبه مستقل)'};
+const DEFAULT_SIG='ندى أحمد الغريب';
+const DEFAULT_LOGO_SVG=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" class="brand-logo" aria-label="شعار برنامج الأهداف">
+  <rect width="120" height="120" rx="24" fill="#2f6fed"/>
+  <rect x="26" y="22" width="68" height="78" rx="12" fill="#fff"/>
+  <rect x="44" y="13" width="32" height="16" rx="6" fill="#dbeafe"/>
+  <path d="M40 64 L54 78 L82 48" fill="none" stroke="#12a150" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>`;
+
+let db={kids:[],ses:[],set:{thr:80,pin:'',sig:DEFAULT_SIG,logo:''}},cur='',view='kids',del='',unlocked=false,rep='',draft=null,deferredPrompt=null;
+try{let r=localStorage.getItem(K);if(r){let parsed=JSON.parse(r);db=Object.assign(db,parsed);db.set=Object.assign({thr:80,pin:'',sig:DEFAULT_SIG,logo:''},parsed.set||{});if(!db.set.sig)db.set.sig=DEFAULT_SIG}}catch(e){}
+
 const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6),today=()=>new Date().toISOString().slice(0,10);
+function logoHtml(cls){return db.set.logo?`<img src="${db.set.logo}" class="${cls}" alt="الشعار">`:DEFAULT_LOGO_SVG.replace('brand-logo',cls)}
+function renderTopLogo(){const el=$('topLogo');if(el)el.innerHTML=logoHtml('brand-logo')}
 function save(){try{localStorage.setItem(K,JSON.stringify(db));snap()}catch(e){msg('تعذر الحفظ في هذا المتصفح')}}
 function snap(f){try{let s=JSON.parse(localStorage.getItem(S)||'[]'),l=s[s.length-1];if(f||!l||Date.now()-l.ts>3e5){s.push({ts:Date.now(),d:JSON.stringify(db)});localStorage.setItem(S,JSON.stringify(s.slice(-20)))}}catch(e){}}
 function msg(t){let m=document.createElement('div');m.className='c np';m.style.cssText='position:fixed;bottom:16px;left:12px;right:12px;max-width:600px;margin:auto;z-index:9;border-color:var(--pr);box-shadow:0 4px 16px rgba(0,0,0,.15)';m.textContent=t;document.body.appendChild(m);setTimeout(()=>m.remove(),2800)}
 async function hash(t){try{let b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('goals:'+t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){return btoa(unescape(encodeURIComponent(t)))}}
-const kid=id=>db.kids.find(k=>k.id==id),pct=g=>g.t>0?Math.round(g.c/g.t*100):0,pass=g=>pct(g)>=db.set.thr&&g.t>0;
-function nav(){const T=[['kids','👧 الأطفال'],['new','➕ جلسة'],['hist','📄 الجلسات والتقرير'],['prog','📈 التقدم'],['set','🔄 نقل السجلات والأمان']];
+
+const kid=id=>db.kids.find(k=>k.id==id);
+const pct=g=>g.t>0?Math.round(g.c/g.t*100):0;
+const pass=g=>pct(g)>=db.set.thr&&g.t>0;
+const degLabel=g=>DEG[g.deg]||(g.ind==='م'?DEG['بدون']:'—');
+
+// ===== Voice Dictation (Arabic Speech-to-Text) for every field =====
+let activeRec=null,activeMicBtn=null;
+function stopVoice(){if(activeRec){try{activeRec.stop()}catch(e){}}activeRec=null;if(activeMicBtn){activeMicBtn.classList.remove('rec');activeMicBtn.textContent='🎤';activeMicBtn=null}}
+function voiceFor(btn,targetEl){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR)return msg('التسجيل الصوتي غير مدعوم في هذا المتصفح — جرّبي Chrome أو Safari');
+  if(activeMicBtn===btn){stopVoice();return}
+  stopVoice();
+  const r=new SR();
+  r.lang='ar-EG';
+  r.interimResults=false;
+  r.continuous=false;
+  activeRec=r;activeMicBtn=btn;
+  btn.classList.add('rec');btn.textContent='⏹️';
+  msg('🎙️ تحدثي الآن... (يمكنكِ تعديل النص بعد التسجيل)');
+  r.onresult=e=>{
+    const txt=Array.from(e.results).map(res=>res[0].transcript).join(' ').trim();
+    if(txt&&targetEl){
+      targetEl.value=(targetEl.value?targetEl.value.trim()+' ':'')+txt;
+      targetEl.dispatchEvent(new Event('input',{bubbles:true}));
+      targetEl.focus();
+      msg('تم تحويل الصوت لنص ✔ يمكنكِ التصحيح مباشرة');
+    }
+  };
+  r.onerror=e=>{
+    if(e.error==='not-allowed')msg('يرجى السماح بصلاحية الميكروفون من المتصفح');
+    else if(e.error!=='aborted')msg('تعذر التقاط الصوت — حاولي مرة أخرى');
+    stopVoice();
+  };
+  r.onend=()=>stopVoice();
+  try{r.start()}catch(e){stopVoice();msg('تعذر تشغيل الميكروفون')}
+}
+function vfInput(idAttr,extraAttrs,val,placeholder=''){
+  return`<div class="vf"><input ${idAttr} ${extraAttrs} value="${E(val)}" placeholder="${E(placeholder)}"><button type="button" class="mic np" title="تسجيل صوتي" onclick="voiceFor(this,this.previousElementSibling)">🎤</button></div>`;
+}
+function vfArea(idAttr,extraAttrs,val,placeholder=''){
+  return`<div class="vf"><textarea ${idAttr} ${extraAttrs} placeholder="${E(placeholder)}">${E(val)}</textarea><button type="button" class="mic np" title="تسجيل صوتي" onclick="voiceFor(this,this.previousElementSibling)">🎤</button></div>`;
+}
+
+// ===== Navigation & Views =====
+function nav(){const T=[['kids','👧 الأطفال'],['new','➕ جلسة'],['hist','📄 الجلسات والتقرير'],['prog','📈 التقدم'],['set','🔄 النقل والإعدادات']];
  $('nav').innerHTML=T.map(t=>`<button class="${view==t[0]?'on':''}" onclick="go('${t[0]}')">${t[1]}</button>`).join('')}
-function go(v){view=v;rep='';draft=null;del='';render()}
+function go(v){stopVoice();view=v;rep='';draft=null;del='';render()}
 function kidSel(){return`<label>الطفل</label><select id="ks" onchange="cur=this.value;render()"><option value="">— اختاري —</option>${db.kids.map(k=>`<option value="${k.id}" ${k.id==cur?'selected':''}>${E(k.name)}</option>`).join('')}</select>`}
-function render(){nav();if(db.set.pin&&!unlocked)return lock();({kids:vKids,new:vNew,hist:vHist,prog:vProg,set:vSet})[view]()}
+function render(){renderTopLogo();nav();if(db.set.pin&&!unlocked)return lock();({kids:vKids,new:vNew,hist:vHist,prog:vProg,set:vSet})[view]()}
 function lock(){$('nav').innerHTML='';$('app').innerHTML=`<div class="c"><h2>🔒 أدخلي الرقم السري</h2><input id="pn" type="password" inputmode="numeric" autocomplete="off"><p><button class="p" onclick="unlock()">دخول</button></p></div>`}
 async function unlock(){if(await hash($('pn').value)==db.set.pin){unlocked=true;render()}else msg('الرقم غير صحيح')}
-function vKids(){$('app').innerHTML=`<div class="c"><h2>إضافة طفل</h2><div class="g"><div class="w"><label>الاسم الكامل</label><input id="kn"></div><div><label>تاريخ الميلاد</label><input id="kb" type="date"></div><div><label>التشخيص (اختياري)</label><input id="kd"></div></div><p><button class="p" onclick="addKid()">حفظ الطفل</button></p></div>
+
+function vKids(){$('app').innerHTML=`<div class="c"><h2>إضافة طفل</h2><div class="g">
+<div class="w"><label>الاسم الكامل</label>${vfInput('id="kn"','','')}</div>
+<div><label>تاريخ الميلاد</label><input id="kb" type="date"></div>
+<div><label>التشخيص (اختياري)</label>${vfInput('id="kd"','','')}</div>
+</div><p><button class="p" onclick="addKid()">حفظ الطفل</button></p></div>
 ${db.kids.map(k=>`<div class="c"><div class="row"><b>${E(k.name)}</b><span class="mu">${db.ses.filter(s=>s.cid==k.id).length} جلسة</span><button onclick="cur='${k.id}';go('new')">جلسة جديدة</button><button class="d" onclick="delKid('${k.id}')">${del==k.id?'تأكيد الحذف؟':'حذف'}</button></div></div>`).join('')||'<p class="mu">لا يوجد أطفال بعد.</p>'}`}
 function addKid(){let n=$('kn').value.trim();if(!n)return msg('اكتبي الاسم');db.kids.push({id:uid(),name:n,birth:$('kb').value,dx:$('kd').value});save();render()}
 function delKid(id){if(del!=id){del=id;return render()}snap(1);db.kids=db.kids.filter(k=>k.id!=id);db.ses=db.ses.filter(s=>s.cid!=id);del='';save();render()}
-function gRow(g,i){return`<div class="c" data-g><div class="row"><b>الهدف ${i+1}</b>${i?'<button class="d np" style="flex:0" onclick="rmG('+i+')">✕</button>':''}</div><div class="g">
-<div><label>اسم الهدف</label><input data-f="name" list="dl" value="${E(g.name)}"></div><div><label>اسم التمرين</label><input data-f="ex" value="${E(g.ex)}"></div>
-<div class="w"><label>الهدف نفسه</label><input data-f="goal" value="${E(g.goal)}"></div><div><label>مستوى التمرين</label><input data-f="level" value="${E(g.level)}"></div>
-<div><label>الاستقلالية / المساعدة</label><select data-f="ind">${Object.keys(H).map(k=>`<option value="${k}" ${g.ind==k?'selected':''}>${k} — ${H[k]}</option>`).join('')}</select></div>
-<div><label>المحاولات الصحيحة</label><input data-f="c" type="number" min="0" value="${g.c}" oninput="live()"></div><div><label>إجمالي المحاولات</label><input data-f="t" type="number" min="0" value="${g.t}" oninput="live()"></div></div><p class="pr" style="margin:8px 0 0"></p></div>`}
-const eg=()=>({name:'',goal:'',ex:'',level:'',ind:'م',c:0,t:10});
-function rd(){return[...document.querySelectorAll('[data-g]')].map(d=>{let g={};d.querySelectorAll('[data-f]').forEach(i=>g[i.dataset.f]=['c','t'].includes(i.dataset.f)?+i.value||0:i.value);return g})}
-function live(){document.querySelectorAll('[data-g]').forEach(d=>{let c=+d.querySelector('[data-f=c]').value||0,t=+d.querySelector('[data-f=t]').value||0,g={c,t},p=d.querySelector('.pr');p.innerHTML=`النسبة: <b>${pct(g)}%</b> <span class="b ${pass(g)?'ok':'no'}">${pass(g)?'تم الاجتياز':'لم يتم الاجتياز بعد'}</span>`})}
+
+// ===== New Session View =====
+const eg=()=>({name:'',goal:'',ex:'',level:'',ind:'م',deg:'بدون',c:0,t:10,date:window._sd||today()});
+function onIndChange(sel){
+  const card=sel.closest('[data-g]');
+  const degSel=card.querySelector('[data-f=deg]');
+  if(sel.value==='م')degSel.value='بدون';
+  else if(degSel.value==='بدون')degSel.value='جزئية';
+}
+function setResp(btn,val){
+  const card=btn.closest('[data-g]');
+  card.querySelector('[data-f=c]').value=val;
+  card.querySelector('[data-f=t]').value=10;
+  live();
+}
+function gRow(g,i){
+  const gDate=g.date||window._sd||today();
+  const curC=Math.min(10,Math.max(0,+g.c||0));
+  const scaleBtns=Array.from({length:11},(_,n)=>`<button type="button" data-sc="${n}" onclick="setResp(this,${n})">${n}</button>`).join('');
+  return`<div class="c" data-g><div class="row"><b>الهدف ${i+1}</b>${i?'<button type="button" class="d np" style="flex:0" onclick="rmG('+i+')">✕</button>':''}</div><div class="g">
+<div><label>اسم الهدف</label>${vfInput('','data-f="name" list="dl"',g.name,'مثلاً: الذاكرة العاملة')}</div>
+<div><label>تاريخ التسجيل</label><input data-f="date" type="date" value="${E(gDate)}"></div>
+<div><label>اسم التمرين</label>${vfInput('','data-f="ex"',g.ex,'اسم النشاط أو التمرين')}</div>
+<div><label>مستوى التمرين</label>${vfInput('','data-f="level"',g.level,'سهل / متوسط / متقدم')}</div>
+<div class="w"><label>شرح التمرين</label>${vfArea('','data-f="goal"',g.goal,'اشرحي خطوات التمرين بالكتابة أو الصوت 🎤')}</div>
+<div><label>نوع المساعدة / الاستقلالية</label><select data-f="ind" onchange="onIndChange(this)">${Object.keys(H).map(k=>`<option value="${k}" ${g.ind==k?'selected':''}>${k} — ${H[k]}</option>`).join('')}</select></div>
+<div><label>درجة المساعدة</label><select data-f="deg">${Object.keys(DEG).map(k=>`<option value="${k}" ${(g.deg||(g.ind==='م'?'بدون':'جزئية'))==k?'selected':''}>${DEG[k]}</option>`).join('')}</select></div>
+<div class="w">
+  <label>درجة الاستجابة (من 0 إلى 10 — كل درجة = 10%)</label>
+  <div class="scale">${scaleBtns}</div>
+  <div class="g" style="margin-top:6px">
+    <div><label>الاستجابة الصحيحة</label><input data-f="c" type="number" min="0" value="${g.c}" oninput="live()"></div>
+    <div><label>إجمالي المحاولات (افتراضي 10)</label><input data-f="t" type="number" min="1" value="${g.t||10}" oninput="live()"></div>
+  </div>
+</div>
+</div><p class="pr" style="margin:8px 0 0"></p></div>`}
+
+function rd(){return[...document.querySelectorAll('[data-g]')].map(d=>{let g={};d.querySelectorAll('[data-f]').forEach(i=>g[i.dataset.f]=['c','t'].includes(i.dataset.f)?+i.value||0:i.value);if(!g.t)g.t=10;return g})}
+function live(){document.querySelectorAll('[data-g]').forEach(d=>{
+  let c=+d.querySelector('[data-f=c]').value||0,t=+d.querySelector('[data-f=t]').value||10,g={c,t},p=d.querySelector('.pr');
+  const prc=pct(g),ok=pass(g);
+  p.innerHTML=`نسبة الاستجابة: <b>${prc}%</b> (${c} من ${t}) <span class="b ${ok?'ok':'no'}">${ok?'تم الاجتياز ✅':'لم يتم الاجتياز بعد'}</span>`;
+  d.querySelectorAll('[data-sc]').forEach(b=>{
+    const n=+b.dataset.sc;
+    b.classList.remove('sel','sel-ok');
+    if(t===10&&n===c)b.classList.add(ok?'sel-ok':'sel');
+  });
+})}
 function addG(){draft=rd();if(draft.length>=4)msg('يفضل 1–4 أهداف فقط في الجلسة');if(draft.length<6)draft.push(eg());vNew(1)}
 function rmG(i){draft=rd();draft.splice(i,1);vNew(1)}
-function vNew(keep){if(!keep)draft=draft||[eg()];let gs=draft;$('app').innerHTML=`<div class="c">${kidSel()}<label>تاريخ الجلسة</label><input id="sd" type="date" value="${window._sd||today()}" onchange="window._sd=this.value"></div>${gs.map(gRow).join('')}
+function copyLastGoals(){
+  if(!cur)return msg('اختاري الطفل أولاً');
+  const prev=db.ses.filter(s=>s.cid==cur).sort((a,b)=>b.date.localeCompare(a.date))[0];
+  if(!prev||!prev.goals.length)return msg('لا توجد جلسة سابقة لهذا الطفل');
+  const dVal=$('sd')?$('sd').value:today();
+  draft=prev.goals.map(g=>({name:g.name,goal:g.goal,ex:g.ex,level:g.level,ind:g.ind||'م',deg:g.deg||'بدون',c:0,t:g.t||10,date:dVal}));
+  vNew(1);msg('تم نسخ أهداف آخر جلسة لتحديث استجابة اليوم ✔');
+}
+function vNew(keep){
+  if(!keep)draft=draft||[eg()];
+  let gs=draft;
+  const snVal=keep&&$('sn')?$('sn').value:'';
+  const shVal=keep&&$('sh')?$('sh').value:'';
+  $('app').innerHTML=`<div class="c">${kidSel()}
+    <div class="g" style="margin-top:8px">
+      <div><label>تاريخ الجلسة</label><input id="sd" type="date" value="${window._sd||today()}" onchange="window._sd=this.value"></div>
+      <div style="display:flex;align-items:flex-end"><button type="button" style="width:100%" onclick="copyLastGoals()">📋 نسخ أهداف آخر جلسة</button></div>
+    </div>
+  </div>${gs.map(gRow).join('')}
 <datalist id="dl"><option>الذاكرة العاملة<option>الانتباه<option>الذاكرة البصرية<option>الذاكرة السمعية<option>المرونة<option>التسلسل</datalist>
-<p><button onclick="addG()">➕ إضافة هدف</button></p><div class="c"><label>ملاحظات الجلسة</label><textarea id="sn"></textarea><label>التمرين المنزلي لولي الأمر</label><textarea id="sh"></textarea></div><button class="p" onclick="saveS()">💾 حفظ الجلسة</button>`;live()}
-function saveS(){let c=$('ks').value;if(!c)return msg('اختاري الطفل');let gs=rd().filter(g=>g.name||g.ex);if(!gs.length)return msg('اكتبي هدفاً واحداً على الأقل');
- db.ses.push({id:uid(),cid:c,date:$('sd').value,notes:$('sn').value,home:$('sh').value,goals:gs});cur=c;save();draft=null;msg('تم حفظ الجلسة ✔');view='hist';render()}
+<p><button type="button" onclick="addG()">➕ إضافة هدف</button></p>
+<div class="c">
+  <label>ملاحظات الجلسة</label>${vfArea('id="sn"','',snVal,'اكتبي أو سجّلي بالصوت 🎤')}
+  <label style="margin-top:8px">التمرين المنزلي لولي الأمر</label>${vfArea('id="sh"','',shVal,'اكتبي أو سجّلي بالصوت 🎤')}
+</div>
+<button class="p" onclick="saveS()">💾 حفظ الجلسة</button>`;live()}
+
+function saveS(){let c=$('ks').value;if(!c)return msg('اختاري الطفل');let gs=rd().filter(g=>g.name||g.ex||g.goal);if(!gs.length)return msg('اكتبي هدفاً واحداً على الأقل');
+ const sDate=$('sd').value||today();
+ gs.forEach(g=>{if(!g.date)g.date=sDate});
+ db.ses.push({id:uid(),cid:c,date:sDate,createdAt:new Date().toISOString(),notes:$('sn').value,home:$('sh').value,goals:gs});
+ cur=c;save();draft=null;msg('تم حفظ الجلسة ✔');view='hist';render()}
+
+// ===== History & Report =====
 function vHist(){let ss=db.ses.filter(s=>s.cid==cur).sort((a,b)=>b.date.localeCompare(a.date));
- $('app').innerHTML=`<div class="c">${kidSel()}</div>${rep}${cur?ss.map(s=>`<div class="c"><div class="row"><b>${s.date}</b><span class="mu">${s.goals.length} أهداف</span><button onclick="showRep('${s.id}')">تقرير</button><button class="d" onclick="delS('${s.id}')">${del==s.id?'تأكيد؟':'حذف'}</button></div></div>`).join('')||'<p class="mu">لا توجد جلسات.</p>':''}`}
+ $('app').innerHTML=`<div class="c">${kidSel()}</div>${rep}${cur?ss.map(s=>`<div class="c"><div class="row"><b>📅 ${s.date}</b><span class="mu">${s.goals.length} أهداف — اجتياز ${s.goals.filter(pass).length}/${s.goals.length}</span><button onclick="showRep('${s.id}')">تقرير</button><button class="d" onclick="delS('${s.id}')">${del==s.id?'تأكيد؟':'حذف'}</button></div></div>`).join('')||'<p class="mu">لا توجد جلسات.</p>':''}`}
 function delS(id){if(del!=id){del=id;return render()}snap(1);db.ses=db.ses.filter(s=>s.id!=id);del='';save();rep='';render()}
-function txt(s){let k=kid(s.cid);return`📋 تقرير جلسة\nالطفل: ${k.name}\nالتاريخ: ${s.date}\n\n`+s.goals.map((g,i)=>`${i+1}) ${g.name}\nالتمرين: ${g.ex} (المستوى: ${g.level})\nالمساعدة: ${H[g.ind]}\nالنتيجة: ${g.c} من ${g.t} = ${pct(g)}% — ${pass(g)?'تم الاجتياز ✅':'لم يتم الاجتياز بعد'}`).join('\n\n')+(s.home?`\n\n🏠 التمرين المنزلي:\n${s.home}`:'')+(s.notes?`\n\n📝 ملاحظات:\n${s.notes}`:'')}
-function showRep(id){let s=db.ses.find(x=>x.id==id),k=kid(s.cid);window._rt=txt(s);
- rep=`<div class="c" style="border-color:var(--pr)"><h2>تقرير جلسة — ${E(k.name)}</h2><p class="mu">${s.date}</p><table><tr><th>الهدف</th><th>التمرين / المستوى</th><th>المساعدة</th><th>النتيجة</th><th>الاجتياز</th></tr>${s.goals.map(g=>`<tr><td>${E(g.name)}<br><span class="mu">${E(g.goal)}</span></td><td>${E(g.ex)}<br>${E(g.level)}</td><td>${H[g.ind]}</td><td>${g.c}/${g.t}<br><b>${pct(g)}%</b></td><td><span class="b ${pass(g)?'ok':'no'}">${pass(g)?'تم':'لا'}</span></td></tr>`).join('')}</table>${s.home?`<p><b>🏠 التمرين المنزلي:</b><br>${E(s.home)}</p>`:''}${s.notes?`<p><b>📝 ملاحظات:</b><br>${E(s.notes)}</p>`:''}
-<div class="np btns"><button class="p" onclick="cp(window._rt)">📋 نسخ نص التقرير لواتساب</button><button onclick="window.print()">🖨️ طباعة / حفظ PDF</button></div></div>`;render();scrollTo(0,0)}
+
+function txt(s){
+  let k=kid(s.cid);
+  const sig=db.set.sig||DEFAULT_SIG;
+  return`📋 تقرير جلسة — برنامج الأهداف\nالطفل: ${k?k.name:''}\nتاريخ الجلسة: ${s.date}\n\n`+
+    s.goals.map((g,i)=>`${i+1}) ${g.name||'هدف'}\n📅 تاريخ التسجيل: ${g.date||s.date}\nالتمرين: ${g.ex||'-'} (المستوى: ${g.level||'-'})`+
+      (g.goal?`\nشرح التمرين: ${g.goal}`:'')+
+      `\nالمساعدة: ${H[g.ind]||'-'} — درجة المساعدة: ${degLabel(g)}\nالاستجابة: ${g.c} من ${g.t} = ${pct(g)}% — ${pass(g)?'تم الاجتياز ✅':'لم يتم الاجتياز بعد'}`
+    ).join('\n\n')+
+    (s.home?`\n\n🏠 التمرين المنزلي:\n${s.home}`:'')+
+    (s.notes?`\n\n📝 ملاحظات:\n${s.notes}`:'')+
+    `\n\n──────────────\n✍️ أخصائية اضطرابات التعلم: ${sig}`;
+}
+function showRep(id){
+  let s=db.ses.find(x=>x.id==id),k=kid(s.cid);
+  const sig=db.set.sig||DEFAULT_SIG;
+  window._rt=txt(s);
+  rep=`<div class="c" style="border-color:var(--pr)">
+    <div class="rep-head">
+      <div class="brand">
+        ${logoHtml('rep-logo')}
+        <div>
+          <h2 style="margin:0">تقرير جلسة — ${E(k?k.name:'')}</h2>
+          <div class="mu">برنامج الأهداف • تاريخ الجلسة: ${E(s.date)}</div>
+        </div>
+      </div>
+      <div style="text-align:left">
+        <div class="mu">أخصائية اضطرابات التعلم</div>
+        <div class="sig-name">${E(sig)}</div>
+      </div>
+    </div>
+    <table>
+      <tr><th>الهدف وشرح التمرين</th><th>التمرين / المستوى</th><th>التاريخ</th><th>المساعدة ودرجتها</th><th>الاستجابة</th><th>الاجتياز</th></tr>
+      ${s.goals.map(g=>`<tr>
+        <td><b>${E(g.name)}</b>${g.goal?`<br><span class="mu">${E(g.goal)}</span>`:''}</td>
+        <td>${E(g.ex)}${g.level?`<br><span class="mu">${E(g.level)}</span>`:''}</td>
+        <td>${E(g.date||s.date)}</td>
+        <td>${H[g.ind]||'-'}<br><span class="mu">${E(degLabel(g))}</span></td>
+        <td>${g.c}/${g.t}<br><b>${pct(g)}%</b></td>
+        <td><span class="b ${pass(g)?'ok':'no'}">${pass(g)?'تم':'لا'}</span></td>
+      </tr>`).join('')}
+    </table>
+    ${s.home?`<p><b>🏠 التمرين المنزلي:</b><br>${E(s.home)}</p>`:''}
+    ${s.notes?`<p><b>📝 ملاحظات:</b><br>${E(s.notes)}</p>`:''}
+    <div class="rep-sig">
+      <div><span class="mu">تاريخ إصدار التقرير:</span> <b>${today()}</b></div>
+      <div style="text-align:left">
+        <div class="mu">التوقيع / الإمضاء</div>
+        <div class="sig-name">✍️ أ/ ${E(sig)}</div>
+      </div>
+    </div>
+    <div class="np btns" style="margin-top:12px">
+      <button class="p" onclick="cp(window._rt)">📋 نسخ نص التقرير لواتساب</button>
+      <button class="okb" onclick="shareRep()">📤 إرسال التقرير مباشرة</button>
+      <button onclick="window.print()">🖨️ طباعة / حفظ PDF</button>
+    </div>
+  </div>`;
+  render();scrollTo(0,0);
+}
+async function shareRep(){
+  if(navigator.share){try{await navigator.share({title:'تقرير جلسة — برنامج الأهداف',text:window._rt});return}catch(e){if(e&&e.name==='AbortError')return}}
+  cp(window._rt);
+}
 async function cp(t){try{await navigator.clipboard.writeText(t);msg('تم النسخ ✔')}catch(e){let a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');msg('تم النسخ ✔')}catch(x){msg('انسخي النص يدوياً')}a.remove()}}
-function vProg(){let ss=db.ses.filter(s=>s.cid==cur).sort((a,b)=>a.date.localeCompare(b.date)),names=[...new Set(ss.flatMap(s=>s.goals.map(g=>g.name)))],gn=window._gn&&names.includes(window._gn)?window._gn:names[0];
- let pts=[];ss.forEach(s=>s.goals.filter(g=>g.name==gn).forEach(g=>pts.push({d:s.date,p:pct(g),ok:pass(g)})));
- $('app').innerHTML=`<div class="c">${kidSel()}${names.length?`<label>الهدف</label><select onchange="window._gn=this.value;render()">${names.map(n=>`<option ${n==gn?'selected':''}>${E(n)}</option>`).join('')}</select>`:''}</div>${pts.length?chart(pts):'<p class="mu">اختاري طفلاً لديه جلسات.</p>'}`}
+
+// ===== Progress & Mastery Dates =====
+function vProg(){
+  let ss=db.ses.filter(s=>s.cid==cur).sort((a,b)=>a.date.localeCompare(b.date));
+  let names=[...new Set(ss.flatMap(s=>s.goals.map(g=>g.name)).filter(Boolean))];
+  let gn=window._gn&&names.includes(window._gn)?window._gn:names[0];
+  let pts=[];
+  ss.forEach(s=>s.goals.filter(g=>g.name==gn).forEach(g=>pts.push({d:g.date||s.date,p:pct(g),c:g.c,t:g.t,ind:H[g.ind]||'-',deg:degLabel(g),ok:pass(g)})));
+  pts.sort((a,b)=>a.d.localeCompare(b.d));
+  const passCount=pts.filter(x=>x.ok).length;
+  let streak=0;for(let i=pts.length-1;i>=0;i--){if(pts[i].ok)streak++;else break}
+  $('app').innerHTML=`<div class="c">${kidSel()}${names.length?`<label style="margin-top:8px">الهدف</label><select onchange="window._gn=this.value;render()">${names.map(n=>`<option ${n==gn?'selected':''}>${E(n)}</option>`).join('')}</select>`:''}</div>
+  ${pts.length?chart(pts)+`<div class="c"><h2>📅 سجل تواريخ القياس والاجتياز</h2>
+    <p class="mu">مرات الاجتياز: <b>${passCount} من ${pts.length}</b> &nbsp;•&nbsp; اجتياز متتالي حالي: <b>${streak}</b></p>
+    <table><tr><th>التاريخ</th><th>الاستجابة</th><th>المساعدة ودرجتها</th><th>الحالة</th></tr>
+    ${pts.slice().reverse().map(x=>`<tr><td>${E(x.d)}</td><td><b>${x.p}%</b> (${x.c}/${x.t})</td><td>${E(x.ind)} — ${E(x.deg)}</td><td><span class="b ${x.ok?'ok':'no'}">${x.ok?'اجتياز':'قيد التدريب'}</span></td></tr>`).join('')}
+    </table></div>`:'<p class="mu">اختاري طفلاً لديه جلسات.</p>'}`;
+}
 function chart(p){const W=360,Hh=220,L=34,R=12,T=14,B=44,x=i=>L+(p.length<2?(W-L-R)/2:i*(W-L-R)/(p.length-1)),y=v=>T+(100-v)*(Hh-T-B)/100;
  let s=`<svg viewBox="0 0 ${W} ${Hh}" role="img">`;[0,25,50,75,100].forEach(v=>s+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--bd)"/><text x="${L-4}" y="${y(v)+4}" font-size="10" text-anchor="end" fill="var(--mu)">${v}</text>`);
  s+=`<line x1="${L}" x2="${W-R}" y1="${y(db.set.thr)}" y2="${y(db.set.thr)}" stroke="var(--ok)" stroke-dasharray="5 4"/><text x="${W-R}" y="${y(db.set.thr)-4}" font-size="10" text-anchor="end" fill="var(--ok)">حد الاجتياز ${db.set.thr}%</text>`;
  s+=`<polyline fill="none" stroke="var(--pr)" stroke-width="2.5" points="${p.map((q,i)=>x(i)+','+y(q.p)).join(' ')}"/>`;
  p.forEach((q,i)=>s+=`<circle cx="${x(i)}" cy="${y(q.p)}" r="5" fill="${q.ok?'var(--ok)':'var(--no)'}"/><text x="${x(i)}" y="${y(q.p)-9}" font-size="10" text-anchor="middle" fill="var(--tx)">${q.p}%</text><text x="${x(i)}" y="${Hh-24}" font-size="9" text-anchor="middle" fill="var(--mu)" transform="rotate(-30 ${x(i)} ${Hh-24})">${q.d.slice(5)}</text>`);
  return`<div class="c">${s}</svg><p class="mu">🟢 تم الاجتياز &nbsp; 🔴 لم يتم بعد &nbsp;— آخر نسبة: <b>${p[p.length-1].p}%</b></p></div>`}
+
+// ===== Settings, Transfer, Signature & Logo =====
 function vSet(){let sn=[];try{sn=JSON.parse(localStorage.getItem(S)||'[]')}catch(e){}
  $('app').innerHTML=`<div class="c" style="border-color:var(--pr)"><h2>🔄 نقل السجلات بين الموبايل واللاب</h2>
 <p class="mu">لتوحيد السجلات بين الجهازين: صدّري ملف السجلات من الجهاز الأول وأرسليه لنفسك (واتساب / تليجرام / درايف)، ثم استورديه من الجهاز الثاني باستخدام <b>الدمج الذكي</b> حتى لا تُحذف أي جلسات جديدة.</p>
@@ -110,14 +339,44 @@ function vSet(){let sn=[];try{sn=JSON.parse(localStorage.getItem(S)||'[]')}catch
   <textarea id="ex" style="margin:8px 0" placeholder="للاستيراد بالنص: الصقي النسخة هنا ثم اضغطي استيراد"></textarea>
   <div class="btns"><button onclick="imp(true)">🔀 دمج النص</button><button class="d" onclick="imp(false)">📥 استبدال بالنص</button></div>
 </div></details></div>
+
+<div class="c"><h2>✍️ التوقيع والشعار (للتقرير والطباعة)</h2>
+  <label>اسم الأخصائية (الإمضاء)</label>
+  <div class="row" style="margin-bottom:10px"><input id="sigIn" value="${E(db.set.sig||DEFAULT_SIG)}"><button class="p" style="flex:0" onclick="saveSig()">حفظ</button></div>
+  <label>شعاركِ الخاص (اختياري — يوجد شعار افتراضي جاهز)</label>
+  <div class="row" style="margin-top:6px">
+    ${logoHtml('rep-logo')}
+    <input id="logoFile" type="file" accept="image/*" onchange="uploadLogo(this)">
+    ${db.set.logo?'<button class="d" style="flex:0" onclick="clearLogo()">إزالة</button>':''}
+  </div>
+</div>
+
 <div class="c"><h2>حد الاجتياز</h2><div class="row"><input id="th" type="number" min="1" max="100" value="${db.set.thr}"><button onclick="db.set.thr=+$('th').value||80;save();msg('تم')">حفظ %</button></div></div>
 <div class="c"><h2>🔐 الرقم السري</h2><p class="mu">يقفل التطبيق عند فتحه. احفظيه جيداً: لا يمكن استرجاعه، لكن النسخة الاحتياطية تظل قابلة للاستيراد.</p><input id="pp" type="password" inputmode="numeric" placeholder="رقم سري جديد (اتركيه فارغاً للإلغاء)"><p><button onclick="setPin()">حفظ</button></p></div>
 <div class="c"><h2>🕘 النسخ التلقائية (آخر 20 نسخة)</h2>${sn.slice().reverse().map((s,i)=>`<div class="row" style="margin:4px 0"><span>${new Date(s.ts).toLocaleString('ar-EG')}</span><button onclick="rest(${sn.length-1-i})">استرجاع</button></div>`).join('')||'<p class="mu">لا توجد نسخ بعد.</p>'}</div>`}
+
+function saveSig(){db.set.sig=$('sigIn').value.trim()||DEFAULT_SIG;save();msg('تم حفظ التوقيع ✔');render()}
+function uploadLogo(inp){
+  const f=inp.files[0];if(!f)return;
+  const r=new FileReader();
+  r.onload=()=>{
+    const img=new Image();
+    img.onload=()=>{
+      const max=256,sc=Math.min(1,max/Math.max(img.width,img.height));
+      const cv=document.createElement('canvas');cv.width=Math.round(img.width*sc);cv.height=Math.round(img.height*sc);
+      cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);
+      db.set.logo=cv.toDataURL('image/png');save();msg('تم حفظ الشعار ✔');render();
+    };
+    img.src=r.result;
+  };
+  r.readAsDataURL(f);
+}
+function clearLogo(){db.set.logo='';save();msg('تم الرجوع للشعار الافتراضي');render()}
 async function setPin(){let v=$('pp').value;db.set.pin=v?await hash(v):'';save();msg(v?'تم تفعيل القفل':'تم إلغاء القفل')}
 function backupFileName(){return`goals-backup-${today()}.json`}
 function dlBackup(){const blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=backupFileName();document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);msg('تم تحميل ملف السجلات ✔')}
 async function shareBackup(){const name=backupFileName(),data=JSON.stringify(db,null,2);try{const f=new File([data],name,{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({title:'نسخة احتياطية — برنامج الأهداف',files:[f]});msg('تمت المشاركة ✔');return}}catch(e){if(e&&e.name==='AbortError')return}dlBackup()}
-function applyImportedData(d,merge){if(!d||!Array.isArray(d.kids)||!Array.isArray(d.ses))throw 0;snap(1);if(!merge){db=Object.assign({kids:[],ses:[],set:{thr:80,pin:''}},d);save();msg('تم الاستبدال الكامل ✔');render();return}
+function applyImportedData(d,merge){if(!d||!Array.isArray(d.kids)||!Array.isArray(d.ses))throw 0;snap(1);if(!merge){db=Object.assign({kids:[],ses:[],set:{thr:80,pin:'',sig:DEFAULT_SIG,logo:''}},d);if(!db.set.sig)db.set.sig=DEFAULT_SIG;save();msg('تم الاستبدال الكامل ✔');render();return}
 const kidMap={};let addedKids=0,addedSes=0;
 d.kids.forEach(k=>{let ex=db.kids.find(x=>x.id===k.id||x.name.trim()===String(k.name||'').trim());if(ex){kidMap[k.id]=ex.id}else{db.kids.push(k);kidMap[k.id]=k.id;addedKids++}});
 d.ses.forEach(s=>{const mappedCid=kidMap[s.cid]||s.cid;if(!db.ses.some(x=>x.id===s.id)){db.ses.push(Object.assign({},s,{cid:mappedCid}));addedSes++}});
@@ -125,7 +384,7 @@ save();msg(`تم الدمج ✔ (+${addedKids} طفل، +${addedSes} جلسة)`)
 function impFromFile(merge){const f=$('impFile').files[0];if(!f)return msg('اختاري ملف .json أولاً');const r=new FileReader();r.onload=()=>{try{applyImportedData(JSON.parse(r.result),merge)}catch(e){msg('الملف غير صالح')}};r.readAsText(f)}
 function exp(){$('ex').value=JSON.stringify(db);$('ex').select();cp($('ex').value)}
 function imp(merge){try{applyImportedData(JSON.parse($('ex').value),merge)}catch(e){msg('النص غير صالح')}}
-function rest(i){try{let s=JSON.parse(localStorage.getItem(S));snap(1);db=JSON.parse(s[i].d);save();msg('تم الاسترجاع ✔');render()}catch(e){msg('تعذر الاسترجاع')}}
+function rest(i){try{let s=JSON.parse(localStorage.getItem(S));snap(1);db=JSON.parse(s[i].d);if(!db.set.sig)db.set.sig=DEFAULT_SIG;save();msg('تم الاسترجاع ✔');render()}catch(e){msg('تعذر الاسترجاع')}}
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;$('instBtn').style.display='inline-block'});
 async function installApp(){if(!deferredPrompt)return;deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;$('instBtn').style.display='none'}
 if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
