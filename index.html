@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <title>برنامج الأهداف — ندى أحمد الغريب</title>
-<meta name="description" content="برنامج الأهداف لأخصائية اضطرابات التعلم ندى أحمد الغريب: تسجيل أهداف جلسات كل طفل بالكتابة أو الصوت، درجة المساعدة، مقياس الاستجابة المئوي، تتبع تواريخ الاجتياز، ورسم بياني وتقرير لولي الأمر.">
+<meta name="description" content="برنامج الأهداف لأخصائية اضطرابات التعلم ندى أحمد الغريب: تسجيل أهداف جلسات كل طفل بالكتابة أو الصوت، درجة المساعدة، مقياس الاستجابة المئوي، معيار الإتقان والتعميم في 3 بيئات، بنك الأهداف، التقرير الشهري، وخطة الجلسة القادمة.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#2f6fed">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -11,24 +11,28 @@
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
 <link rel="apple-touch-icon" href="./icon-192.png">
 <style>
-:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f6f7fb;--cd:#fff;--tx:#1c2430;--mu:#667085;--pr:#2f6fed;--ok:#12a150;--bd:#e3e7ee;--no:#d92d20}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12161d;--cd:#1b212b;--tx:#e8ecf2;--mu:#9aa5b5;--pr:#6c9bff;--ok:#3ccf82;--bd:#2c3442;--no:#ff7a70}}
-:root[data-theme="dark"]{--bg:#12161d;--cd:#1b212b;--tx:#e8ecf2;--mu:#9aa5b5;--pr:#6c9bff;--ok:#3ccf82;--bd:#2c3442;--no:#ff7a70}
-*{box-sizing:border-box}html,body{margin:0}body{background:var(--bg);color:var(--tx);font:16px/1.6 system-ui,"Segoe UI",Tahoma,Arial,sans-serif;max-width:840px;margin:auto;padding:12px 12px 84px}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f6f7fb;--cd:#fff;--tx:#1c2430;--mu:#667085;--pr:#2f6fed;--ok:#12a150;--bd:#e3e7ee;--no:#d92d20;--gd:#b7791f}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12161d;--cd:#1b212b;--tx:#e8ecf2;--mu:#9aa5b5;--pr:#6c9bff;--ok:#3ccf82;--bd:#2c3442;--no:#ff7a70;--gd:#f6c453}}
+:root[data-theme="dark"]{--bg:#12161d;--cd:#1b212b;--tx:#e8ecf2;--mu:#9aa5b5;--pr:#6c9bff;--ok:#3ccf82;--bd:#2c3442;--no:#ff7a70;--gd:#f6c453}
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--bg);color:var(--tx);font:16px/1.6 system-ui,"Segoe UI",Tahoma,Arial,sans-serif;max-width:860px;margin:auto;padding:12px 12px 84px}
 .top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:10px}
 .brand-logo{width:40px;height:40px;border-radius:10px;object-fit:contain;flex-shrink:0}
-h1{font-size:20px;margin:0}h2{font-size:17px;margin:4px 0 10px}
+h1{font-size:20px;margin:0}h2{font-size:17px;margin:4px 0 10px}h3{font-size:15px;margin:6px 0}
 .sub{font-size:12px;color:var(--mu);margin:0}
 nav{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 14px}
 button,select,input,textarea{font:inherit;color:var(--tx);background:var(--cd);border:1px solid var(--bd);border-radius:10px;padding:9px 11px}
-input,select,textarea{width:100%}textarea{min-height:70px}
-button{cursor:pointer}button.p{background:var(--pr);color:#fff;border-color:var(--pr)}button.okb{background:var(--ok);color:#fff;border-color:var(--ok)}button.on{border-color:var(--pr);color:var(--pr);font-weight:700}button.d{color:var(--no)}
+input,select,textarea{width:100%}textarea{min-height:68px}
+button{cursor:pointer}button.p{background:var(--pr);color:#fff;border-color:var(--pr)}button.okb{background:var(--ok);color:#fff;border-color:var(--ok)}button.on{border-color:var(--pr);color:var(--pr);font-weight:700}button.d{color:var(--no)}button.sm{padding:5px 9px;font-size:13px}
 .c{background:var(--cd);border:1px solid var(--bd);border-radius:14px;padding:12px;margin:10px 0}
 .g{display:grid;grid-template-columns:1fr 1fr;gap:8px}.g>.w{grid-column:1/-1}
 label{font-size:13px;color:var(--mu);display:block;margin-bottom:2px}.mu{color:var(--mu);font-size:13px}
-.b{display:inline-block;border-radius:20px;padding:2px 10px;font-size:13px;font-weight:700}.ok{background:#12a15022;color:var(--ok)}.no{background:#d92d2022;color:var(--no)}
-table{width:100%;border-collapse:collapse;font-size:14px}td,th{border:1px solid var(--bd);padding:6px;text-align:center}th{background:var(--bg)}
+.b{display:inline-block;border-radius:20px;padding:2px 10px;font-size:13px;font-weight:700}
+.ok{background:#12a15022;color:var(--ok)}.no{background:#d92d2022;color:var(--no)}.gold{background:#f59e0b26;color:var(--gd);border:1px solid #f59e0b55}
+.pill{display:inline-flex;align-items:center;gap:4px;border-radius:16px;padding:3px 9px;font-size:12px;border:1px solid var(--bd);background:var(--bg);margin:2px}
+.pill.done{background:#12a1501c;border-color:#12a15066;color:var(--ok);font-weight:700}
+.alert{background:#2f6fed14;border:1px solid var(--pr);border-radius:12px;padding:10px 12px;margin:10px 0}
+table{width:100%;border-collapse:collapse;font-size:13.5px}td,th{border:1px solid var(--bd);padding:6px;text-align:center}th{background:var(--bg)}
 .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>*{flex:1}
 .btns{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.btns button{flex:1;min-width:140px}
 .vf{display:flex;gap:6px;align-items:flex-start}.vf>input,.vf>textarea{flex:1}
@@ -39,12 +43,15 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{border:1px solid 
 .scale button{padding:7px 2px;font-size:13px;font-weight:700;border-radius:8px;min-width:0}
 .scale button.sel{background:var(--pr);color:#fff;border-color:var(--pr)}
 .scale button.sel-ok{background:var(--ok);color:#fff;border-color:var(--ok)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
+.stat{background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:8px;text-align:center}
+.stat b{font-size:18px;display:block;color:var(--pr)}
 .rep-head{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:2px solid var(--pr);padding-bottom:10px;margin-bottom:12px}
 .rep-logo{width:56px;height:56px;border-radius:12px;object-fit:contain}
 .rep-sig{margin-top:16px;padding-top:12px;border-top:1px dashed var(--bd);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
 .sig-name{font-size:17px;font-weight:700;color:var(--pr)}
 svg{width:100%;height:auto;max-width:100%}
-@media (max-width:520px){.g{grid-template-columns:1fr}.scale{grid-template-columns:repeat(6,1fr)}}
+@media (max-width:560px){.g{grid-template-columns:1fr}.scale{grid-template-columns:repeat(6,1fr)}.stats{grid-template-columns:repeat(2,1fr)}}
 @media print{nav,.np,.mic{display:none!important}body{background:#fff;color:#000;padding:0;max-width:none}.c{border:none;padding:0;margin:0}}
 </style></head><body>
 <div class="top np">
@@ -62,6 +69,8 @@ svg{width:100%;height:auto;max-width:100%}
 const K='goals_db_v1',S='goals_snap_v1';
 const H={'م':'مستقل','ل':'مساعدة لفظية','ش':'مساعدة بالإشارة','ج':'مساعدة جسدية'};
 const DEG={'بدون':'بدون مساعدة (مستقل)','كلية':'مساعدة كلية','جزئية':'مساعدة جزئية','تلاشي':'تلاشي تدريجي (شبه مستقل)'};
+const ENV={'spec':'الأخصائي','home':'الأهل (المنزل)','other':'أخصائي آخر (تعميم)'};
+const ENV_KEYS=['spec','home','other'];
 const DEFAULT_SIG='ندى أحمد الغريب';
 const DEFAULT_LOGO_SVG=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" class="brand-logo" aria-label="شعار برنامج الأهداف">
   <rect width="120" height="120" rx="24" fill="#2f6fed"/>
@@ -70,11 +79,20 @@ const DEFAULT_LOGO_SVG=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120
   <path d="M40 64 L54 78 L82 48" fill="none" stroke="#12a150" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>`;
 
-let db={kids:[],ses:[],set:{thr:80,pin:'',sig:DEFAULT_SIG,logo:''}},cur='',view='kids',del='',unlocked=false,rep='',draft=null,deferredPrompt=null;
-try{let r=localStorage.getItem(K);if(r){let parsed=JSON.parse(r);db=Object.assign(db,parsed);db.set=Object.assign({thr:80,pin:'',sig:DEFAULT_SIG,logo:''},parsed.set||{});if(!db.set.sig)db.set.sig=DEFAULT_SIG}}catch(e){}
+let db={kids:[],ses:[],bank:[],set:{thr:80,pin:'',sig:DEFAULT_SIG,logo:''}},cur='',view='kids',del='',unlocked=false,rep='',draft=null,deferredPrompt=null;
+try{
+  let r=localStorage.getItem(K);
+  if(r){
+    let parsed=JSON.parse(r);
+    db=Object.assign(db,parsed);
+    db.bank=Array.isArray(parsed.bank)?parsed.bank:[];
+    db.set=Object.assign({thr:80,pin:'',sig:DEFAULT_SIG,logo:''},parsed.set||{});
+    if(!db.set.sig)db.set.sig=DEFAULT_SIG;
+  }
+}catch(e){}
 
 const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6),today=()=>new Date().toISOString().slice(0,10);
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6),today=()=>new Date().toISOString().slice(0,10),thisMonth=()=>today().slice(0,7);
 function logoHtml(cls){return db.set.logo?`<img src="${db.set.logo}" class="${cls}" alt="الشعار">`:DEFAULT_LOGO_SVG.replace('brand-logo',cls)}
 function renderTopLogo(){const el=$('topLogo');if(el)el.innerHTML=logoHtml('brand-logo')}
 function save(){try{localStorage.setItem(K,JSON.stringify(db));snap()}catch(e){msg('تعذر الحفظ في هذا المتصفح')}}
@@ -85,7 +103,32 @@ async function hash(t){try{let b=await crypto.subtle.digest('SHA-256',new TextEn
 const kid=id=>db.kids.find(k=>k.id==id);
 const pct=g=>g.t>0?Math.round(g.c/g.t*100):0;
 const pass=g=>pct(g)>=db.set.thr&&g.t>0;
+const isIndep=g=>g.ind==='م'||g.deg==='بدون';
+const envOf=g=>ENV[g.env]?g.env:'spec';
+const envLabel=g=>ENV[envOf(g)];
 const degLabel=g=>DEG[g.deg]||(g.ind==='م'?DEG['بدون']:'—');
+
+// Mastery criterion: >= threshold (80%) + Independent across ALL 3 environments (spec, home, other)
+function masteryInfo(cid,goalName){
+  const envs={spec:false,home:false,other:false};
+  const dates={spec:'',home:'',other:''};
+  const norm=String(goalName||'').trim();
+  if(!cid||!norm)return{envs,dates,count:0,mastered:false};
+  const ss=db.ses.filter(s=>s.cid==cid).sort((a,b)=>a.date.localeCompare(b.date));
+  ss.forEach(s=>s.goals.forEach(g=>{
+    if(String(g.name||'').trim()===norm&&pass(g)&&isIndep(g)){
+      const e=envOf(g);
+      envs[e]=true;
+      dates[e]=g.date||s.date;
+    }
+  }));
+  const count=ENV_KEYS.filter(k=>envs[k]).length;
+  return{envs,dates,count,mastered:count===3};
+}
+function masteryBadgesHtml(m){
+  return`<div style="margin-top:4px">${ENV_KEYS.map(k=>`<span class="pill ${m.envs[k]?'done':''}">${m.envs[k]?'✅':'⏳'} ${ENV[k]}${m.dates[k]?' ('+m.dates[k].slice(5)+')':''}</span>`).join('')}
+  ${m.mastered?'<span class="b gold">🏆 مُتقَن ومُعمَّم</span>':''}</div>`;
+}
 
 // ===== Voice Dictation (Arabic Speech-to-Text) for every field =====
 let activeRec=null,activeMicBtn=null;
@@ -96,9 +139,7 @@ function voiceFor(btn,targetEl){
   if(activeMicBtn===btn){stopVoice();return}
   stopVoice();
   const r=new SR();
-  r.lang='ar-EG';
-  r.interimResults=false;
-  r.continuous=false;
+  r.lang='ar-EG';r.interimResults=false;r.continuous=false;
   activeRec=r;activeMicBtn=btn;
   btn.classList.add('rec');btn.textContent='⏹️';
   msg('🎙️ تحدثي الآن... (يمكنكِ تعديل النص بعد التسجيل)');
@@ -127,11 +168,11 @@ function vfArea(idAttr,extraAttrs,val,placeholder=''){
 }
 
 // ===== Navigation & Views =====
-function nav(){const T=[['kids','👧 الأطفال'],['new','➕ جلسة'],['hist','📄 الجلسات والتقرير'],['prog','📈 التقدم'],['set','🔄 النقل والإعدادات']];
+function nav(){const T=[['kids','👧 الأطفال'],['new','➕ جلسة'],['hist','📄 الجلسات والتقارير'],['prog','📈 التقدم والإتقان'],['bank','📚 بنك الأهداف'],['set','🔄 النقل والإعدادات']];
  $('nav').innerHTML=T.map(t=>`<button class="${view==t[0]?'on':''}" onclick="go('${t[0]}')">${t[1]}</button>`).join('')}
 function go(v){stopVoice();view=v;rep='';draft=null;del='';render()}
-function kidSel(){return`<label>الطفل</label><select id="ks" onchange="cur=this.value;render()"><option value="">— اختاري —</option>${db.kids.map(k=>`<option value="${k.id}" ${k.id==cur?'selected':''}>${E(k.name)}</option>`).join('')}</select>`}
-function render(){renderTopLogo();nav();if(db.set.pin&&!unlocked)return lock();({kids:vKids,new:vNew,hist:vHist,prog:vProg,set:vSet})[view]()}
+function kidSel(){return`<label>الطفل</label><select id="ks" onchange="cur=this.value;rep='';render()"><option value="">— اختاري —</option>${db.kids.map(k=>`<option value="${k.id}" ${k.id==cur?'selected':''}>${E(k.name)}</option>`).join('')}</select>`}
+function render(){renderTopLogo();nav();if(db.set.pin&&!unlocked)return lock();({kids:vKids,new:vNew,hist:vHist,prog:vProg,bank:vBank,set:vSet})[view]()}
 function lock(){$('nav').innerHTML='';$('app').innerHTML=`<div class="c"><h2>🔒 أدخلي الرقم السري</h2><input id="pn" type="password" inputmode="numeric" autocomplete="off"><p><button class="p" onclick="unlock()">دخول</button></p></div>`}
 async function unlock(){if(await hash($('pn').value)==db.set.pin){unlocked=true;render()}else msg('الرقم غير صحيح')}
 
@@ -140,12 +181,17 @@ function vKids(){$('app').innerHTML=`<div class="c"><h2>إضافة طفل</h2><d
 <div><label>تاريخ الميلاد</label><input id="kb" type="date"></div>
 <div><label>التشخيص (اختياري)</label>${vfInput('id="kd"','','')}</div>
 </div><p><button class="p" onclick="addKid()">حفظ الطفل</button></p></div>
-${db.kids.map(k=>`<div class="c"><div class="row"><b>${E(k.name)}</b><span class="mu">${db.ses.filter(s=>s.cid==k.id).length} جلسة</span><button onclick="cur='${k.id}';go('new')">جلسة جديدة</button><button class="d" onclick="delKid('${k.id}')">${del==k.id?'تأكيد الحذف؟':'حذف'}</button></div></div>`).join('')||'<p class="mu">لا يوجد أطفال بعد.</p>'}`}
+${db.kids.map(k=>{
+  const kSes=db.ses.filter(s=>s.cid==k.id);
+  const gNames=[...new Set(kSes.flatMap(s=>s.goals.map(g=>g.name)).filter(Boolean))];
+  const masteredCnt=gNames.filter(n=>masteryInfo(k.id,n).mastered).length;
+  return`<div class="c"><div class="row"><b>${E(k.name)}</b><span class="mu">${kSes.length} جلسة${masteredCnt?` • 🏆 ${masteredCnt} مُتقَن`:''}</span><button onclick="cur='${k.id}';go('new')">جلسة جديدة</button><button class="d" onclick="delKid('${k.id}')">${del==k.id?'تأكيد الحذف؟':'حذف'}</button></div></div>`;
+}).join('')||'<p class="mu">لا يوجد أطفال بعد.</p>'}`}
 function addKid(){let n=$('kn').value.trim();if(!n)return msg('اكتبي الاسم');db.kids.push({id:uid(),name:n,birth:$('kb').value,dx:$('kd').value});save();render()}
 function delKid(id){if(del!=id){del=id;return render()}snap(1);db.kids=db.kids.filter(k=>k.id!=id);db.ses=db.ses.filter(s=>s.cid!=id);del='';save();render()}
 
 // ===== New Session View =====
-const eg=()=>({name:'',goal:'',ex:'',level:'',ind:'م',deg:'بدون',c:0,t:10,date:window._sd||today()});
+const eg=()=>({name:'',goal:'',ex:'',level:'',ind:'م',deg:'بدون',env:'spec',c:0,t:10,date:window._sd||today()});
 function onIndChange(sel){
   const card=sel.closest('[data-g]');
   const degSel=card.querySelector('[data-f=deg]');
@@ -158,11 +204,34 @@ function setResp(btn,val){
   card.querySelector('[data-f=t]').value=10;
   live();
 }
+function saveGoalToBank(btn){
+  const d=btn.closest('[data-g]');
+  const name=d.querySelector('[data-f=name]').value.trim();
+  const ex=d.querySelector('[data-f=ex]').value.trim();
+  const goal=d.querySelector('[data-f=goal]').value.trim();
+  const level=d.querySelector('[data-f=level]').value.trim();
+  if(!name&&!ex)return msg('اكتبي اسم الهدف أو التمرين أولاً');
+  if(db.bank.some(b=>b.name===name&&b.ex===ex&&b.goal===goal))return msg('هذا الهدف موجود بالفعل في بنك الأهداف');
+  db.bank.push({id:uid(),name,ex,goal,level});
+  save();msg('تم حفظ الهدف في 📚 بنك الأهداف ✔');
+}
+function addFromBank(){
+  const sel=$('bankPick');
+  if(!sel||!sel.value)return msg('اختاري هدفاً من القائمة أولاً');
+  const b=db.bank.find(x=>x.id===sel.value);
+  if(!b)return;
+  draft=rd();
+  const dVal=$('sd')?$('sd').value:today();
+  const newG={name:b.name,goal:b.goal,ex:b.ex,level:b.level,ind:'م',deg:'بدون',env:'spec',c:0,t:10,date:dVal};
+  if(draft.length===1&&!draft[0].name&&!draft[0].ex&&!draft[0].goal)draft[0]=newG;
+  else if(draft.length<6)draft.push(newG);
+  else return msg('الحد الأقصى 6 أهداف في الجلسة');
+  vNew(1);msg('تمت إضافة الهدف من البنك ✔');
+}
 function gRow(g,i){
   const gDate=g.date||window._sd||today();
-  const curC=Math.min(10,Math.max(0,+g.c||0));
   const scaleBtns=Array.from({length:11},(_,n)=>`<button type="button" data-sc="${n}" onclick="setResp(this,${n})">${n}</button>`).join('');
-  return`<div class="c" data-g><div class="row"><b>الهدف ${i+1}</b>${i?'<button type="button" class="d np" style="flex:0" onclick="rmG('+i+')">✕</button>':''}</div><div class="g">
+  return`<div class="c" data-g><div class="row"><b>الهدف ${i+1}</b><button type="button" class="sm np" style="flex:0" onclick="saveGoalToBank(this)">📚 حفظ في البنك</button>${i?'<button type="button" class="d sm np" style="flex:0" onclick="rmG('+i+')">✕</button>':''}</div><div class="g" style="margin-top:6px">
 <div><label>اسم الهدف</label>${vfInput('','data-f="name" list="dl"',g.name,'مثلاً: الذاكرة العاملة')}</div>
 <div><label>تاريخ التسجيل</label><input data-f="date" type="date" value="${E(gDate)}"></div>
 <div><label>اسم التمرين</label>${vfInput('','data-f="ex"',g.ex,'اسم النشاط أو التمرين')}</div>
@@ -170,6 +239,7 @@ function gRow(g,i){
 <div class="w"><label>شرح التمرين</label>${vfArea('','data-f="goal"',g.goal,'اشرحي خطوات التمرين بالكتابة أو الصوت 🎤')}</div>
 <div><label>نوع المساعدة / الاستقلالية</label><select data-f="ind" onchange="onIndChange(this)">${Object.keys(H).map(k=>`<option value="${k}" ${g.ind==k?'selected':''}>${k} — ${H[k]}</option>`).join('')}</select></div>
 <div><label>درجة المساعدة</label><select data-f="deg">${Object.keys(DEG).map(k=>`<option value="${k}" ${(g.deg||(g.ind==='م'?'بدون':'جزئية'))==k?'selected':''}>${DEG[k]}</option>`).join('')}</select></div>
+<div class="w"><label>بيئة التطبيق (للتعميم ومعيار الإتقان في 3 بيئات)</label><select data-f="env">${ENV_KEYS.map(k=>`<option value="${k}" ${envOf(g)==k?'selected':''}>${ENV[k]}</option>`).join('')}</select></div>
 <div class="w">
   <label>درجة الاستجابة (من 0 إلى 10 — كل درجة = 10%)</label>
   <div class="scale">${scaleBtns}</div>
@@ -198,7 +268,7 @@ function copyLastGoals(){
   const prev=db.ses.filter(s=>s.cid==cur).sort((a,b)=>b.date.localeCompare(a.date))[0];
   if(!prev||!prev.goals.length)return msg('لا توجد جلسة سابقة لهذا الطفل');
   const dVal=$('sd')?$('sd').value:today();
-  draft=prev.goals.map(g=>({name:g.name,goal:g.goal,ex:g.ex,level:g.level,ind:g.ind||'م',deg:g.deg||'بدون',c:0,t:g.t||10,date:dVal}));
+  draft=prev.goals.map(g=>({name:g.name,goal:g.goal,ex:g.ex,level:g.level,ind:g.ind||'م',deg:g.deg||'بدون',env:envOf(g),c:0,t:g.t||10,date:dVal}));
   vNew(1);msg('تم نسخ أهداف آخر جلسة لتحديث استجابة اليوم ✔');
 }
 function vNew(keep){
@@ -206,39 +276,54 @@ function vNew(keep){
   let gs=draft;
   const snVal=keep&&$('sn')?$('sn').value:'';
   const shVal=keep&&$('sh')?$('sh').value:'';
+  const npVal=keep&&$('snp')?$('snp').value:'';
+  const lastSes=cur?db.ses.filter(s=>s.cid==cur).sort((a,b)=>b.date.localeCompare(a.date))[0]:null;
+  const reminderHtml=lastSes&&lastSes.nextPlan?`<div class="alert"><b>🔔 تذكير خطة الجلسة (من جلسة ${E(lastSes.date)}):</b><br>${E(lastSes.nextPlan)}</div>`:'';
+  const bankPicker=db.bank.length?`<div class="row" style="margin-top:8px"><select id="bankPick"><option value="">— اختاري هدفاً محفوظاً من بنك الأهداف —</option>${db.bank.map(b=>`<option value="${b.id}">${E(b.name)}${b.ex?' — '+E(b.ex):''}</option>`).join('')}</select><button type="button" style="flex:0;white-space:nowrap" onclick="addFromBank()">📚 إضافة من البنك</button></div>`:'';
   $('app').innerHTML=`<div class="c">${kidSel()}
     <div class="g" style="margin-top:8px">
       <div><label>تاريخ الجلسة</label><input id="sd" type="date" value="${window._sd||today()}" onchange="window._sd=this.value"></div>
       <div style="display:flex;align-items:flex-end"><button type="button" style="width:100%" onclick="copyLastGoals()">📋 نسخ أهداف آخر جلسة</button></div>
     </div>
-  </div>${gs.map(gRow).join('')}
-<datalist id="dl"><option>الذاكرة العاملة<option>الانتباه<option>الذاكرة البصرية<option>الذاكرة السمعية<option>المرونة<option>التسلسل</datalist>
+    ${bankPicker}
+  </div>${reminderHtml}${gs.map(gRow).join('')}
+<datalist id="dl"><option>الذاكرة العاملة<option>الانتباه<option>الذاكرة البصرية<option>الذاكرة السمعية<option>المرونة<option>التسلسل${db.bank.map(b=>`<option value="${E(b.name)}">`).join('')}</datalist>
 <p><button type="button" onclick="addG()">➕ إضافة هدف</button></p>
 <div class="c">
   <label>ملاحظات الجلسة</label>${vfArea('id="sn"','',snVal,'اكتبي أو سجّلي بالصوت 🎤')}
   <label style="margin-top:8px">التمرين المنزلي لولي الأمر</label>${vfArea('id="sh"','',shVal,'اكتبي أو سجّلي بالصوت 🎤')}
+  <label style="margin-top:8px">🎯 مقترح وخطة الجلسة القادمة (تذكير لكِ)</label>${vfArea('id="snp"','',npVal,'سيظهر كتذكير تلقائي عند فتح الجلسة القادمة لهذا الطفل 🎤')}
 </div>
 <button class="p" onclick="saveS()">💾 حفظ الجلسة</button>`;live()}
 
 function saveS(){let c=$('ks').value;if(!c)return msg('اختاري الطفل');let gs=rd().filter(g=>g.name||g.ex||g.goal);if(!gs.length)return msg('اكتبي هدفاً واحداً على الأقل');
  const sDate=$('sd').value||today();
  gs.forEach(g=>{if(!g.date)g.date=sDate});
- db.ses.push({id:uid(),cid:c,date:sDate,createdAt:new Date().toISOString(),notes:$('sn').value,home:$('sh').value,goals:gs});
+ db.ses.push({id:uid(),cid:c,date:sDate,createdAt:new Date().toISOString(),notes:$('sn').value,home:$('sh').value,nextPlan:$('snp').value.trim(),goals:gs});
  cur=c;save();draft=null;msg('تم حفظ الجلسة ✔');view='hist';render()}
 
-// ===== History & Report =====
-function vHist(){let ss=db.ses.filter(s=>s.cid==cur).sort((a,b)=>b.date.localeCompare(a.date));
- $('app').innerHTML=`<div class="c">${kidSel()}</div>${rep}${cur?ss.map(s=>`<div class="c"><div class="row"><b>📅 ${s.date}</b><span class="mu">${s.goals.length} أهداف — اجتياز ${s.goals.filter(pass).length}/${s.goals.length}</span><button onclick="showRep('${s.id}')">تقرير</button><button class="d" onclick="delS('${s.id}')">${del==s.id?'تأكيد؟':'حذف'}</button></div></div>`).join('')||'<p class="mu">لا توجد جلسات.</p>':''}`}
+// ===== History, Session Report & Monthly Summary Report =====
+function vHist(){
+  let ss=db.ses.filter(s=>s.cid==cur).sort((a,b)=>b.date.localeCompare(a.date));
+  const mVal=window._rm||thisMonth();
+  $('app').innerHTML=`<div class="c">${kidSel()}
+    ${cur?`<div class="row" style="margin-top:10px;padding-top:10px;border-top:1px solid var(--bd)">
+      <div><label>📊 التقرير الشهري المجمّع لولي الأمر</label><input id="rm" type="month" value="${E(mVal)}" onchange="window._rm=this.value"></div>
+      <div style="flex:0;align-self:flex-end"><button class="okb" style="white-space:nowrap" onclick="showMonthlyRep()">📊 عرض التقرير الشهري</button></div>
+    </div>`:''}
+  </div>${rep}${cur?ss.map(s=>`<div class="c"><div class="row"><b>📅 ${s.date}</b><span class="mu">${s.goals.length} أهداف — اجتياز ${s.goals.filter(pass).length}/${s.goals.length}</span><button onclick="showRep('${s.id}')">تقرير</button><button class="d" onclick="delS('${s.id}')">${del==s.id?'تأكيد؟':'حذف'}</button></div>${s.nextPlan?`<div class="mu" style="margin-top:4px">🎯 خطة القادمة: ${E(s.nextPlan)}</div>`:''}</div>`).join('')||'<p class="mu">لا توجد جلسات.</p>':''}`}
 function delS(id){if(del!=id){del=id;return render()}snap(1);db.ses=db.ses.filter(s=>s.id!=id);del='';save();rep='';render()}
 
 function txt(s){
   let k=kid(s.cid);
   const sig=db.set.sig||DEFAULT_SIG;
   return`📋 تقرير جلسة — برنامج الأهداف\nالطفل: ${k?k.name:''}\nتاريخ الجلسة: ${s.date}\n\n`+
-    s.goals.map((g,i)=>`${i+1}) ${g.name||'هدف'}\n📅 تاريخ التسجيل: ${g.date||s.date}\nالتمرين: ${g.ex||'-'} (المستوى: ${g.level||'-'})`+
-      (g.goal?`\nشرح التمرين: ${g.goal}`:'')+
-      `\nالمساعدة: ${H[g.ind]||'-'} — درجة المساعدة: ${degLabel(g)}\nالاستجابة: ${g.c} من ${g.t} = ${pct(g)}% — ${pass(g)?'تم الاجتياز ✅':'لم يتم الاجتياز بعد'}`
-    ).join('\n\n')+
+    s.goals.map((g,i)=>{
+      const m=masteryInfo(s.cid,g.name);
+      return`${i+1}) ${g.name||'هدف'}${m.mastered?' 🏆 (مُتقَن ومُعمَّم)':''}\n📅 التاريخ: ${g.date||s.date} | البيئة: ${envLabel(g)}\nالتمرين: ${g.ex||'-'} (المستوى: ${g.level||'-'})`+
+        (g.goal?`\nشرح التمرين: ${g.goal}`:'')+
+        `\nالمساعدة: ${H[g.ind]||'-'} — درجة المساعدة: ${degLabel(g)}\nالاستجابة: ${g.c} من ${g.t} = ${pct(g)}% — ${pass(g)?'تم الاجتياز ✅':'لم يتم الاجتياز بعد'}`;
+    }).join('\n\n')+
     (s.home?`\n\n🏠 التمرين المنزلي:\n${s.home}`:'')+
     (s.notes?`\n\n📝 ملاحظات:\n${s.notes}`:'')+
     `\n\n──────────────\n✍️ أخصائية اضطرابات التعلم: ${sig}`;
@@ -262,15 +347,18 @@ function showRep(id){
       </div>
     </div>
     <table>
-      <tr><th>الهدف وشرح التمرين</th><th>التمرين / المستوى</th><th>التاريخ</th><th>المساعدة ودرجتها</th><th>الاستجابة</th><th>الاجتياز</th></tr>
-      ${s.goals.map(g=>`<tr>
-        <td><b>${E(g.name)}</b>${g.goal?`<br><span class="mu">${E(g.goal)}</span>`:''}</td>
-        <td>${E(g.ex)}${g.level?`<br><span class="mu">${E(g.level)}</span>`:''}</td>
-        <td>${E(g.date||s.date)}</td>
-        <td>${H[g.ind]||'-'}<br><span class="mu">${E(degLabel(g))}</span></td>
-        <td>${g.c}/${g.t}<br><b>${pct(g)}%</b></td>
-        <td><span class="b ${pass(g)?'ok':'no'}">${pass(g)?'تم':'لا'}</span></td>
-      </tr>`).join('')}
+      <tr><th>الهدف وشرح التمرين</th><th>التمرين / المستوى</th><th>التاريخ والبيئة</th><th>المساعدة ودرجتها</th><th>الاستجابة</th><th>الاجتياز</th></tr>
+      ${s.goals.map(g=>{
+        const m=masteryInfo(s.cid,g.name);
+        return`<tr>
+          <td><b>${E(g.name)}</b>${m.mastered?' <span class="b gold">🏆 مُتقَن</span>':''}${g.goal?`<br><span class="mu">${E(g.goal)}</span>`:''}</td>
+          <td>${E(g.ex)}${g.level?`<br><span class="mu">${E(g.level)}</span>`:''}</td>
+          <td>${E(g.date||s.date)}<br><span class="mu">${E(envLabel(g))}</span></td>
+          <td>${H[g.ind]||'-'}<br><span class="mu">${E(degLabel(g))}</span></td>
+          <td>${g.c}/${g.t}<br><b>${pct(g)}%</b></td>
+          <td><span class="b ${pass(g)?'ok':'no'}">${pass(g)?'تم':'لا'}</span></td>
+        </tr>`;
+      }).join('')}
     </table>
     ${s.home?`<p><b>🏠 التمرين المنزلي:</b><br>${E(s.home)}</p>`:''}
     ${s.notes?`<p><b>📝 ملاحظات:</b><br>${E(s.notes)}</p>`:''}
@@ -289,35 +377,150 @@ function showRep(id){
   </div>`;
   render();scrollTo(0,0);
 }
+
+function showMonthlyRep(){
+  const m=($('rm')?$('rm').value:window._rm)||thisMonth();
+  window._rm=m;
+  const k=kid(cur);
+  const sig=db.set.sig||DEFAULT_SIG;
+  const ss=db.ses.filter(s=>s.cid==cur&&(s.date||'').startsWith(m)).sort((a,b)=>a.date.localeCompare(b.date));
+  if(!ss.length)return msg('لا توجد جلسات مسجلة في هذا الشهر');
+  const byGoal={};
+  const sesAvgPts=[];
+  ss.forEach(s=>{
+    if(s.goals.length){
+      const avg=Math.round(s.goals.reduce((a,g)=>a+pct(g),0)/s.goals.length);
+      sesAvgPts.push({d:s.date,p:avg,ok:avg>=db.set.thr});
+    }
+    s.goals.forEach(g=>{
+      const n=String(g.name||'هدف').trim();
+      if(!byGoal[n])byGoal[n]=[];
+      byGoal[n].push({date:g.date||s.date,p:pct(g),ok:pass(g),ind:g.ind,deg:degLabel(g),env:envLabel(g)});
+    });
+  });
+  const goalNames=Object.keys(byGoal);
+  const totalTrials=goalNames.reduce((a,n)=>a+byGoal[n].length,0);
+  const avgAll=Math.round(goalNames.reduce((a,n)=>a+byGoal[n].reduce((x,y)=>x+y.p,0),0)/(totalTrials||1));
+  const masteredList=goalNames.filter(n=>masteryInfo(cur,n).mastered);
+  const lastHome=ss.slice().reverse().find(s=>s.home&&s.home.trim());
+
+  window._rt=`📊 التقرير الشهري المجمّع — برنامج الأهداف\nالطفل: ${k?k.name:''}\nالشهر: ${m}\nعدد الجلسات: ${ss.length} | متوسط الاستجابة: ${avgAll}% | أهداف مُتقَنة ومُعمَّمة: ${masteredList.length}\n\n`+
+    goalNames.map((n,i)=>{
+      const arr=byGoal[n],first=arr[0].p,last=arr[arr.length-1].p,mi=masteryInfo(cur,n);
+      return`${i+1}) ${n} (${arr.length} تسجيلات)\nالتطور: من ${first}% ← ${last}%\nالتعميم (استقلالية ≥${db.set.thr}%): ${mi.count}/3 بيئات ${mi.mastered?'🏆 مُتقَن ومُعمَّم':''}`;
+    }).join('\n\n')+
+    (lastHome?`\n\n🏠 آخر تمرين منزلي مقترح:\n${lastHome.home}`:'')+
+    `\n\n──────────────\n✍️ أخصائية اضطرابات التعلم: ${sig}`;
+
+  rep=`<div class="c" style="border-color:var(--ok)">
+    <div class="rep-head">
+      <div class="brand">
+        ${logoHtml('rep-logo')}
+        <div>
+          <h2 style="margin:0">📊 التقرير الشهري المجمّع — ${E(k?k.name:'')}</h2>
+          <div class="mu">الشهر: ${E(m)}${k&&k.dx?' • '+E(k.dx):''}</div>
+        </div>
+      </div>
+      <div style="text-align:left">
+        <div class="mu">أخصائية اضطرابات التعلم</div>
+        <div class="sig-name">${E(sig)}</div>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>${ss.length}</b><span class="mu">جلسات الشهر</span></div>
+      <div class="stat"><b>${goalNames.length}</b><span class="mu">أهداف مدرَّبة</span></div>
+      <div class="stat"><b>${avgAll}%</b><span class="mu">متوسط الاستجابة</span></div>
+      <div class="stat"><b style="color:var(--ok)">🏆 ${masteredList.length}</b><span class="mu">أهداف مُتقَنة (3 بيئات)</span></div>
+    </div>
+    <h3>ملخص تطور الأهداف وحالة التعميم (معيار الإتقان: ≥ ${db.set.thr}% باستقلالية في 3 بيئات)</h3>
+    <table>
+      <tr><th>الهدف</th><th>مرات التدريب</th><th>أول ← آخر نسبة</th><th>التعميم (3 بيئات باستقلالية)</th><th>الحالة</th></tr>
+      ${goalNames.map(n=>{
+        const arr=byGoal[n],first=arr[0].p,last=arr[arr.length-1].p,mi=masteryInfo(cur,n);
+        return`<tr>
+          <td><b>${E(n)}</b></td>
+          <td>${arr.length}</td>
+          <td>${first}% ← <b>${last}%</b></td>
+          <td>${ENV_KEYS.map(ek=>`<span class="pill ${mi.envs[ek]?'done':''}">${mi.envs[ek]?'✅':'⏳'} ${ENV[ek]}</span>`).join('')}</td>
+          <td>${mi.mastered?'<span class="b gold">🏆 مُتقَن</span>':(last>=db.set.thr?'<span class="b ok">اجتياز</span>':'<span class="b no">قيد التدريب</span>')}</td>
+        </tr>`;
+      }).join('')}
+    </table>
+    ${sesAvgPts.length?`<h3 style="margin-top:12px">📈 منحنى متوسط الأداء خلال الشهر</h3>${chartInner(sesAvgPts)}`:''}
+    ${lastHome?`<p><b>🏠 التوصية / التمرين المنزلي:</b><br>${E(lastHome.home)}</p>`:''}
+    <div class="rep-sig">
+      <div><span class="mu">تاريخ إصدار التقرير:</span> <b>${today()}</b></div>
+      <div style="text-align:left">
+        <div class="mu">التوقيع / الإمضاء</div>
+        <div class="sig-name">✍️ أ/ ${E(sig)}</div>
+      </div>
+    </div>
+    <div class="np btns" style="margin-top:12px">
+      <button class="p" onclick="cp(window._rt)">📋 نسخ التقرير الشهري لواتساب</button>
+      <button class="okb" onclick="shareRep()">📤 إرسال التقرير مباشرة</button>
+      <button onclick="window.print()">🖨️ طباعة / حفظ PDF</button>
+    </div>
+  </div>`;
+  render();scrollTo(0,0);
+}
+
 async function shareRep(){
-  if(navigator.share){try{await navigator.share({title:'تقرير جلسة — برنامج الأهداف',text:window._rt});return}catch(e){if(e&&e.name==='AbortError')return}}
+  if(navigator.share){try{await navigator.share({title:'تقرير — برنامج الأهداف',text:window._rt});return}catch(e){if(e&&e.name==='AbortError')return}}
   cp(window._rt);
 }
 async function cp(t){try{await navigator.clipboard.writeText(t);msg('تم النسخ ✔')}catch(e){let a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');msg('تم النسخ ✔')}catch(x){msg('انسخي النص يدوياً')}a.remove()}}
 
-// ===== Progress & Mastery Dates =====
+// ===== Progress & 3-Environment Mastery =====
 function vProg(){
   let ss=db.ses.filter(s=>s.cid==cur).sort((a,b)=>a.date.localeCompare(b.date));
   let names=[...new Set(ss.flatMap(s=>s.goals.map(g=>g.name)).filter(Boolean))];
   let gn=window._gn&&names.includes(window._gn)?window._gn:names[0];
   let pts=[];
-  ss.forEach(s=>s.goals.filter(g=>g.name==gn).forEach(g=>pts.push({d:g.date||s.date,p:pct(g),c:g.c,t:g.t,ind:H[g.ind]||'-',deg:degLabel(g),ok:pass(g)})));
+  ss.forEach(s=>s.goals.filter(g=>g.name==gn).forEach(g=>pts.push({d:g.date||s.date,p:pct(g),c:g.c,t:g.t,ind:H[g.ind]||'-',deg:degLabel(g),env:envLabel(g),indep:isIndep(g),ok:pass(g)})));
   pts.sort((a,b)=>a.d.localeCompare(b.d));
   const passCount=pts.filter(x=>x.ok).length;
-  let streak=0;for(let i=pts.length-1;i>=0;i--){if(pts[i].ok)streak++;else break}
-  $('app').innerHTML=`<div class="c">${kidSel()}${names.length?`<label style="margin-top:8px">الهدف</label><select onchange="window._gn=this.value;render()">${names.map(n=>`<option ${n==gn?'selected':''}>${E(n)}</option>`).join('')}</select>`:''}</div>
-  ${pts.length?chart(pts)+`<div class="c"><h2>📅 سجل تواريخ القياس والاجتياز</h2>
-    <p class="mu">مرات الاجتياز: <b>${passCount} من ${pts.length}</b> &nbsp;•&nbsp; اجتياز متتالي حالي: <b>${streak}</b></p>
-    <table><tr><th>التاريخ</th><th>الاستجابة</th><th>المساعدة ودرجتها</th><th>الحالة</th></tr>
-    ${pts.slice().reverse().map(x=>`<tr><td>${E(x.d)}</td><td><b>${x.p}%</b> (${x.c}/${x.t})</td><td>${E(x.ind)} — ${E(x.deg)}</td><td><span class="b ${x.ok?'ok':'no'}">${x.ok?'اجتياز':'قيد التدريب'}</span></td></tr>`).join('')}
+  const mi=masteryInfo(cur,gn);
+  $('app').innerHTML=`<div class="c">${kidSel()}${names.length?`<label style="margin-top:8px">الهدف</label><select onchange="window._gn=this.value;render()">${names.map(n=>{const m=masteryInfo(cur,n);return`<option value="${E(n)}" ${n==gn?'selected':''}>${E(n)}${m.mastered?' 🏆 (مُتقَن)':''}</option>`}).join('')}</select>`:''}</div>
+  ${pts.length?`<div class="c" style="border-color:${mi.mastered?'var(--gd)':'var(--bd)'}">
+    <h2>🏆 معيار الإتقان والتعميم (${mi.count}/3 بيئات)</h2>
+    <p class="mu">يتحقق الإتقان عند اجتياز الهدف بنسبة <b>${db.set.thr}% فأكثر</b> <b>باستقلالية</b> في 3 بيئات (الأخصائي + الأهل + أخصائي آخر للتعميم):</p>
+    ${masteryBadgesHtml(mi)}
+  </div>
+  <div class="c">${chartInner(pts)}<p class="mu">🟢 تم الاجتياز &nbsp; 🔴 لم يتم بعد &nbsp;— آخر نسبة: <b>${pts[pts.length-1].p}%</b></p></div>
+  <div class="c"><h2>📅 سجل تواريخ القياس والاجتياز</h2>
+    <p class="mu">مرات الاجتياز: <b>${passCount} من ${pts.length}</b></p>
+    <table><tr><th>التاريخ</th><th>البيئة</th><th>الاستجابة</th><th>المساعدة ودرجتها</th><th>الحالة</th></tr>
+    ${pts.slice().reverse().map(x=>`<tr><td>${E(x.d)}</td><td>${E(x.env)}</td><td><b>${x.p}%</b> (${x.c}/${x.t})</td><td>${E(x.ind)} — ${E(x.deg)}</td><td><span class="b ${x.ok?'ok':'no'}">${x.ok?(x.indep?'اجتياز مستقل':'اجتياز بمساعدة'):'قيد التدريب'}</span></td></tr>`).join('')}
     </table></div>`:'<p class="mu">اختاري طفلاً لديه جلسات.</p>'}`;
 }
-function chart(p){const W=360,Hh=220,L=34,R=12,T=14,B=44,x=i=>L+(p.length<2?(W-L-R)/2:i*(W-L-R)/(p.length-1)),y=v=>T+(100-v)*(Hh-T-B)/100;
+function chartInner(p){const W=360,Hh=220,L=34,R=12,T=14,B=44,x=i=>L+(p.length<2?(W-L-R)/2:i*(W-L-R)/(p.length-1)),y=v=>T+(100-v)*(Hh-T-B)/100;
  let s=`<svg viewBox="0 0 ${W} ${Hh}" role="img">`;[0,25,50,75,100].forEach(v=>s+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--bd)"/><text x="${L-4}" y="${y(v)+4}" font-size="10" text-anchor="end" fill="var(--mu)">${v}</text>`);
  s+=`<line x1="${L}" x2="${W-R}" y1="${y(db.set.thr)}" y2="${y(db.set.thr)}" stroke="var(--ok)" stroke-dasharray="5 4"/><text x="${W-R}" y="${y(db.set.thr)-4}" font-size="10" text-anchor="end" fill="var(--ok)">حد الاجتياز ${db.set.thr}%</text>`;
  s+=`<polyline fill="none" stroke="var(--pr)" stroke-width="2.5" points="${p.map((q,i)=>x(i)+','+y(q.p)).join(' ')}"/>`;
  p.forEach((q,i)=>s+=`<circle cx="${x(i)}" cy="${y(q.p)}" r="5" fill="${q.ok?'var(--ok)':'var(--no)'}"/><text x="${x(i)}" y="${y(q.p)-9}" font-size="10" text-anchor="middle" fill="var(--tx)">${q.p}%</text><text x="${x(i)}" y="${Hh-24}" font-size="9" text-anchor="middle" fill="var(--mu)" transform="rotate(-30 ${x(i)} ${Hh-24})">${q.d.slice(5)}</text>`);
- return`<div class="c">${s}</svg><p class="mu">🟢 تم الاجتياز &nbsp; 🔴 لم يتم بعد &nbsp;— آخر نسبة: <b>${p[p.length-1].p}%</b></p></div>`}
+ return s+'</svg>'}
+
+// ===== Goal Bank (مكتبة الأهداف والتمارين الجاهزة) =====
+function vBank(){
+  $('app').innerHTML=`<div class="c"><h2>📚 إضافة هدف إلى بنك الأهداف</h2>
+    <p class="mu">احفظي أهدافكِ وتمارينكِ المتكررة هنا لاختيارها بضغطة واحدة داخل أي جلسة جديدة.</p>
+    <div class="g">
+      <div><label>اسم الهدف</label>${vfInput('id="bn"','','','مثلاً: الذاكرة السمعية')}</div>
+      <div><label>اسم التمرين</label>${vfInput('id="be"','','','اسم النشاط')}</div>
+      <div class="w"><label>شرح التمرين</label>${vfArea('id="bg"','','','خطوات تنفيذ التمرين 🎤')}</div>
+      <div class="w"><label>المستوى الافتراضي</label>${vfInput('id="bl"','','','سهل / متوسط / متقدم')}</div>
+    </div>
+    <p><button class="p" onclick="addBank()">💾 حفظ في بنك الأهداف</button></p>
+  </div>
+  ${db.bank.map(b=>`<div class="c"><div class="row"><div><b>${E(b.name)}</b>${b.ex?' — '+E(b.ex):''}${b.level?` <span class="pill">${E(b.level)}</span>`:''}${b.goal?`<div class="mu">${E(b.goal)}</div>`:''}</div><button class="d sm" style="flex:0" onclick="delBank('${b.id}')">حذف</button></div></div>`).join('')||'<p class="mu">بنك الأهداف فارغ حالياً. يمكنكِ إضافة أهداف من هنا أو بالضغط على «📚 حفظ في البنك» أثناء تسجيل أي جلسة.</p>'}`;
+}
+function addBank(){
+  const name=$('bn').value.trim(),ex=$('be').value.trim(),goal=$('bg').value.trim(),level=$('bl').value.trim();
+  if(!name&&!ex)return msg('اكتبي اسم الهدف أو التمرين');
+  db.bank.push({id:uid(),name,ex,goal,level});
+  save();msg('تمت الإضافة إلى بنك الأهداف ✔');render();
+}
+function delBank(id){snap(1);db.bank=db.bank.filter(b=>b.id!==id);save();render()}
 
 // ===== Settings, Transfer, Signature & Logo =====
 function vSet(){let sn=[];try{sn=JSON.parse(localStorage.getItem(S)||'[]')}catch(e){}
@@ -351,7 +554,7 @@ function vSet(){let sn=[];try{sn=JSON.parse(localStorage.getItem(S)||'[]')}catch
   </div>
 </div>
 
-<div class="c"><h2>حد الاجتياز</h2><div class="row"><input id="th" type="number" min="1" max="100" value="${db.set.thr}"><button onclick="db.set.thr=+$('th').value||80;save();msg('تم')">حفظ %</button></div></div>
+<div class="c"><h2>حد الاجتياز ومعيار الإتقان</h2><p class="mu">النسبة المطلوبة لاجتياز الهدف وإتقانه باستقلالية في 3 بيئات (الافتراضي 80%).</p><div class="row"><input id="th" type="number" min="1" max="100" value="${db.set.thr}"><button onclick="db.set.thr=+$('th').value||80;save();msg('تم')">حفظ %</button></div></div>
 <div class="c"><h2>🔐 الرقم السري</h2><p class="mu">يقفل التطبيق عند فتحه. احفظيه جيداً: لا يمكن استرجاعه، لكن النسخة الاحتياطية تظل قابلة للاستيراد.</p><input id="pp" type="password" inputmode="numeric" placeholder="رقم سري جديد (اتركيه فارغاً للإلغاء)"><p><button onclick="setPin()">حفظ</button></p></div>
 <div class="c"><h2>🕘 النسخ التلقائية (آخر 20 نسخة)</h2>${sn.slice().reverse().map((s,i)=>`<div class="row" style="margin:4px 0"><span>${new Date(s.ts).toLocaleString('ar-EG')}</span><button onclick="rest(${sn.length-1-i})">استرجاع</button></div>`).join('')||'<p class="mu">لا توجد نسخ بعد.</p>'}</div>`}
 
@@ -376,15 +579,16 @@ async function setPin(){let v=$('pp').value;db.set.pin=v?await hash(v):'';save()
 function backupFileName(){return`goals-backup-${today()}.json`}
 function dlBackup(){const blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=backupFileName();document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);msg('تم تحميل ملف السجلات ✔')}
 async function shareBackup(){const name=backupFileName(),data=JSON.stringify(db,null,2);try{const f=new File([data],name,{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({title:'نسخة احتياطية — برنامج الأهداف',files:[f]});msg('تمت المشاركة ✔');return}}catch(e){if(e&&e.name==='AbortError')return}dlBackup()}
-function applyImportedData(d,merge){if(!d||!Array.isArray(d.kids)||!Array.isArray(d.ses))throw 0;snap(1);if(!merge){db=Object.assign({kids:[],ses:[],set:{thr:80,pin:'',sig:DEFAULT_SIG,logo:''}},d);if(!db.set.sig)db.set.sig=DEFAULT_SIG;save();msg('تم الاستبدال الكامل ✔');render();return}
-const kidMap={};let addedKids=0,addedSes=0;
+function applyImportedData(d,merge){if(!d||!Array.isArray(d.kids)||!Array.isArray(d.ses))throw 0;snap(1);if(!merge){db=Object.assign({kids:[],ses:[],bank:[],set:{thr:80,pin:'',sig:DEFAULT_SIG,logo:''}},d);if(!Array.isArray(db.bank))db.bank=[];if(!db.set.sig)db.set.sig=DEFAULT_SIG;save();msg('تم الاستبدال الكامل ✔');render();return}
+const kidMap={};let addedKids=0,addedSes=0,addedBank=0;
 d.kids.forEach(k=>{let ex=db.kids.find(x=>x.id===k.id||x.name.trim()===String(k.name||'').trim());if(ex){kidMap[k.id]=ex.id}else{db.kids.push(k);kidMap[k.id]=k.id;addedKids++}});
 d.ses.forEach(s=>{const mappedCid=kidMap[s.cid]||s.cid;if(!db.ses.some(x=>x.id===s.id)){db.ses.push(Object.assign({},s,{cid:mappedCid}));addedSes++}});
-save();msg(`تم الدمج ✔ (+${addedKids} طفل، +${addedSes} جلسة)`);render()}
+(d.bank||[]).forEach(b=>{if(!db.bank.some(x=>x.id===b.id||(x.name===b.name&&x.ex===b.ex&&x.goal===b.goal))){db.bank.push(b);addedBank++}});
+save();msg(`تم الدمج ✔ (+${addedKids} طفل، +${addedSes} جلسة، +${addedBank} هدف بالبنك)`);render()}
 function impFromFile(merge){const f=$('impFile').files[0];if(!f)return msg('اختاري ملف .json أولاً');const r=new FileReader();r.onload=()=>{try{applyImportedData(JSON.parse(r.result),merge)}catch(e){msg('الملف غير صالح')}};r.readAsText(f)}
 function exp(){$('ex').value=JSON.stringify(db);$('ex').select();cp($('ex').value)}
 function imp(merge){try{applyImportedData(JSON.parse($('ex').value),merge)}catch(e){msg('النص غير صالح')}}
-function rest(i){try{let s=JSON.parse(localStorage.getItem(S));snap(1);db=JSON.parse(s[i].d);if(!db.set.sig)db.set.sig=DEFAULT_SIG;save();msg('تم الاسترجاع ✔');render()}catch(e){msg('تعذر الاسترجاع')}}
+function rest(i){try{let s=JSON.parse(localStorage.getItem(S));snap(1);db=JSON.parse(s[i].d);if(!Array.isArray(db.bank))db.bank=[];if(!db.set.sig)db.set.sig=DEFAULT_SIG;save();msg('تم الاسترجاع ✔');render()}catch(e){msg('تعذر الاسترجاع')}}
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;$('instBtn').style.display='inline-block'});
 async function installApp(){if(!deferredPrompt)return;deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;$('instBtn').style.display='none'}
 if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
